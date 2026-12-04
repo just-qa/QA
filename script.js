@@ -83,9 +83,9 @@
    * Replace '#' with your real URLs or resume file path.
    * ========================================================= */
   const LINKS = {
-    github: 'https://github.com/CSF-ui',        // GitHub profile
-    linkedin: '#',                              // e.g. 'https://www.linkedin.com/in/justincuenza'
-    resume: 'assets/Cuenza_Justin_Resume.pdf',  // ATS-formatted PDF resume
+    github: 'https://github.com/CSF-ui',
+    linkedin: 'https://www.linkedin.com/in/justin-cuenza-9609a92b2',
+    resume: 'assets/Cuenza_Justin_Resume.pdf',
   };
 
   /* Small DOM query helpers */

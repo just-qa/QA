@@ -37,14 +37,13 @@ test.describe('Navigation @regression', () => {
     await expect(portfolio.navLinks).not.toHaveClass(/open/);
   });
 
-  test('PF-NAV-005 resume and GitHub links resolve while placeholder LinkedIn stays safe', async ({ portfolio, page }) => {
+  test('PF-NAV-005 resume, GitHub, and LinkedIn links resolve safely', async ({ portfolio, page }) => {
     await expect(portfolio.resumeBtn).toHaveAttribute('href', 'assets/Cuenza_Justin_Resume.pdf');
     await expect(portfolio.resumeBtn).toHaveAttribute('download', /Cuenza_Justin_Resume\.pdf/);
     await expect(page.locator('#githubLink')).toHaveAttribute('href', 'https://github.com/CSF-ui');
     await expect(page.locator('#githubLink')).toHaveAttribute('rel', /noopener/);
-    const before = page.url();
-    await page.locator('#linkedinLink').click();
-    expect(page.url()).toBe(before);
+    await expect(page.locator('#linkedinLink')).toHaveAttribute('href', 'https://www.linkedin.com/in/justin-cuenza-9609a92b2');
+    await expect(page.locator('#linkedinLink')).toHaveAttribute('rel', /noopener/);
   });
 
   test('PF-NAV-006 command palette opens, filters commands, and closes on Escape', async ({ portfolio, page }) => {
