@@ -2,4 +2,6 @@ node_modules/
 qa/reports/
 test-results/
 playwright-report/
+dist/
+.firebase/
 .env

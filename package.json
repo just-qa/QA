@@ -5,6 +5,8 @@
   "description": "Portfolio website for Justin Cuenza with a Playwright + TypeScript QA automation framework",
   "scripts": {
     "serve": "http-server . -p 4173 -c-1 --silent",
+    "build:site": "node -e \"const fs=require('fs');fs.rmSync('dist',{recursive:true,force:true});fs.mkdirSync('dist',{recursive:true});['index.html','styles.css','script.js'].forEach(f=>fs.copyFileSync(f,'dist/'+f));fs.cpSync('assets','dist/assets',{recursive:true});\"",
+    "deploy:firebase": "npm run build:site && firebase deploy --only hosting --project qa-portfolio-6c4a4",
     "test": "playwright test",
     "test:smoke": "playwright test --grep @smoke",
     "test:edge": "playwright test --project=msedge-desktop",

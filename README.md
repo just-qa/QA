@@ -4,7 +4,8 @@
 
 Dark-mode-first **Software QA Engineer portfolio** paired with its own **Playwright + TypeScript Page Object Model (POM) automation framework**, WCAG 2.1 accessibility checks (`axe-core`), interactive QA tooling, and a QA-gated GitHub Actions → GitHub Pages deployment pipeline.
 
-- **Live Portfolio:** https://csf-ui.github.io/QA/
+- **Live Portfolio (Firebase Hosting):** https://qa-portfolio-6c4a4.web.app
+- **Live Portfolio (GitHub Pages):** https://csf-ui.github.io/QA/
 - **Function & Interview Guide:** [docs/PORTFOLIO_AND_CODE_GUIDE.md](docs/PORTFOLIO_AND_CODE_GUIDE.md)
 - **QA Documentation:** [Test Plan](docs/TEST_PLAN.md) · [Manual Test Cases & Release Checklist](docs/TEST_CASES.md) · [Bug Report Template](docs/BUG_REPORT_TEMPLATE.md)
 
