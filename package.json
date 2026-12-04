@@ -1,0 +1,26 @@
+{
+  "name": "justin-cuenza-portfolio-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio website for Justin Cuenza with a Playwright + TypeScript QA automation framework",
+  "scripts": {
+    "serve": "http-server . -p 4173 -c-1 --silent",
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:edge": "playwright test --project=msedge-desktop",
+    "test:regression": "playwright test --grep @regression",
+    "test:a11y": "playwright test --grep @a11y",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report qa/reports/html",
+    "typecheck": "tsc --noEmit",
+    "install:browsers": "playwright install --with-deps chromium firefox webkit"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^20.14.0",
+    "http-server": "^14.1.1",
+    "typescript": "^5.6.0"
+  }
+}
