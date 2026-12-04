@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Justin Cuenza — Software QA Associate | Computer Engineer</title>
+  <meta name="description" content="Portfolio of Justin Cuenza, Quality Assurance Associate and Computer Engineer specializing in manual QA, Playwright automation, API & MySQL validation, and CI/CD workflow tooling." />
+  <meta name="theme-color" content="#0b0d11" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Justin Cuenza — Software QA Associate | Computer Engineer" />
+  <meta property="og:description" content="Safeguarding web, mobile, HRIS, and payroll releases through manual precision, Playwright automation, and workflow tooling." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d11'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%232563eb' stroke-width='3'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='system-ui,sans-serif' font-size='24' font-weight='800' fill='%23f8fafc'%3EQA%3C/text%3E%3Ccircle cx='50' cy='50' r='8' fill='%2310b981'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- MINIMALIST QA MONOGRAM PRELOADER -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-logo">
+        <svg class="jc-monogram" viewBox="0 0 120 120" width="96" height="96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="jcFrameGrad" x1="14" y1="14" x2="106" y2="106" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2563eb" />
+              <stop offset="100%" stop-color="#34d399" />
+            </linearGradient>
+          </defs>
+          <!-- Subtle ambient backing -->
+          <rect class="jc-bg" x="14" y="14" width="92" height="92" rx="22" />
+          <!-- Animated royal-blue to emerald geometric frame -->
+          <rect class="jc-frame" x="14" y="14" width="92" height="92" rx="22" pathLength="100" />
+          <!-- Geometric Q & A monogram strokes -->
+          <path class="jc-letter qa-q" d="M 42 39 A 12.5 12.5 0 0 1 54.5 51.5 V 66.5 A 12.5 12.5 0 0 1 29.5 66.5 V 51.5 A 12.5 12.5 0 0 1 42 39 Z" pathLength="100" />
+          <path class="jc-letter qa-q-tail" d="M 47 70 L 56 81" pathLength="100" />
+          <path class="jc-letter qa-a" d="M 64 81 L 77 39 L 90 81" pathLength="100" />
+          <path class="jc-letter qa-a-bar" d="M 68.5 68 H 85.5" pathLength="100" />
+          <!-- QA checkmark seal -->
+          <g class="jc-badge">
+            <circle cx="96" cy="96" r="15" fill="#0b0d11" />
+            <circle class="jc-badge-ring" cx="96" cy="96" r="12" />
+            <path class="jc-check" d="M 90.8 96.2 L 94.4 99.8 L 101.6 92.2" pathLength="100" />
+          </g>
+        </svg>
+      </div>
+      <div class="preloader-status mono" id="preloaderStatus">running_checks...</div>
+      <div class="preloader-bar" aria-hidden="true"><div class="preloader-fill" id="preloaderFill"></div></div>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- NAVIGATION -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="logo" aria-label="Justin Cuenza — back to top">
+        <span class="logo-default" aria-hidden="true">QA Portfolio</span>
+        <span class="logo-name">Justin Cuenza</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">QA Showcase</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+      <div class="nav-tools">
+        <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="Open command palette (Ctrl+K)" aria-haspopup="dialog" aria-controls="cmdModal">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <kbd class="mono">Ctrl K</kbd>
+        </button>
+        <button type="button" class="xray-trigger" id="xrayTrigger" aria-pressed="false" aria-label="Toggle QA X-Ray Inspector">
+          <span class="xray-dot" aria-hidden="true"></span>
+          <span class="mono">X-Ray</span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="hero-title reveal">Quality Assurance Associate <span class="sep" aria-hidden="true">/</span> Computer Engineer</p>
+          <h1 class="reveal">Justin Cuenza</h1>
+          <p class="hero-tagline reveal">Safeguarding web, mobile, HRIS, and payroll releases through manual precision, Playwright automation, and workflow tooling.</p>
+
+          <div class="hero-facts reveal">
+            <div class="fact">
+              <span class="fact-label">Education</span>
+              <span class="badge">BS Computer Engineering — Cum Laude (GPA 1.4)</span>
+            </div>
+            <div class="fact">
+              <span class="fact-label">Current Role</span>
+              <span class="fact-value">QA Associate, Northeast Business Solutions</span>
+            </div>
+            <div class="fact">
+              <span class="fact-label">Location</span>
+              <span class="hero-location">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Norzagaray, Bulacan, Philippines
+              </span>
+            </div>
+          </div>
+
+          <div class="hero-actions reveal">
+            <a href="#projects" class="btn btn-primary">View QA Showcase</a>
+            <a href="assets/Cuenza_Justin_Resume.pdf" class="btn btn-secondary" id="resumeBtn" download="Cuenza_Justin_Resume.pdf">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download Resume
+            </a>
+            <a href="mailto:cuenzajustin18@gmail.com" class="btn btn-ghost">Contact Me</a>
+          </div>
+        </div>
+
+        <aside class="hero-portrait reveal" aria-label="Profile portrait">
+          <div class="portrait-card" id="portraitCard">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <div class="portrait-frame">
+              <img src="assets/justin-cuenza.jpg" alt="Portrait of Justin Cuenza, Quality Assurance Associate" width="440" height="510" />
+            </div>
+            <div class="portrait-meta">
+              <div class="portrait-status">
+                <span class="status-indicator" aria-hidden="true"></span>
+                <span>Open to QA &amp; Automation roles</span>
+              </div>
+              <p class="portrait-focus mono">Manual QA · Playwright · API · MySQL</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ABOUT & CORE STRENGTHS -->
+    <section class="section section-bordered" id="about">
+      <div class="container">
+        <div class="about-layout">
+          <div class="about-intro reveal">
+            <span class="section-kicker">About</span>
+            <h2>Testing from the UI down to the database row.</h2>
+            <p class="lead">Detail-oriented Computer Engineer specializing in Software Quality Assurance (Manual &amp; Automation) in Agile environments, backed by enterprise IT Helpdesk experience.</p>
+            <p class="body-copy">My background in enterprise technical support trained me to isolate environment issues quickly and communicate clearly with developers and stakeholders—whether validating payroll cutoffs, automating repetitive regression paths, or checking MySQL tables after an API call.</p>
+          </div>
+
+          <div class="strengths-list">
+            <article class="card strength reveal">
+              <div class="strength-head">
+                <span class="strength-num mono">01</span>
+                <h3>End-to-End &amp; Regression QA</h3>
+              </div>
+              <p>Web, Mobile, HRIS, Payroll, ERP — covering smoke runs, sprint regression, edge-case validation, and release sign-off.</p>
+            </article>
+            <article class="card strength reveal">
+              <div class="strength-head">
+                <span class="strength-num mono">02</span>
+                <h3>Test &amp; Workflow Automation</h3>
+              </div>
+              <p>Playwright, Jenkins CI/CD, Windows .bat tooling — reducing repetitive test cycles and speeding up QA environment patching.</p>
+            </article>
+            <article class="card strength reveal">
+              <div class="strength-head">
+                <span class="strength-num mono">03</span>
+                <h3>API &amp; Database Validation</h3>
+              </div>
+              <p>Postman, Swagger, MySQL — verifying payload contracts, status codes, and backend data integrity beyond the user interface.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Technical Skills</span>
+          <h2>Tools &amp; Stack</h2>
+          <p class="lead">Technologies and workflows I use daily across manual testing, test automation, CI/CD, and backend verification.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="card skill-group reveal">
+            <div class="skill-group-head">
+              <h3>QA &amp; Testing</h3>
+              <span class="skill-count mono">8</span>
+            </div>
+            <ul class="pills">
+              <li>Manual Testing</li>
+              <li>Test Automation</li>
+              <li>Smoke &amp; Regression Testing</li>
+              <li>UI/UX Testing</li>
+              <li>API Testing</li>
+              <li>Test Case Design</li>
+              <li>Defect Tracking</li>
+              <li>Agile</li>
+            </ul>
+          </div>
+
+          <div class="card skill-group reveal">
+            <div class="skill-group-head">
+              <h3>Automation &amp; CI/CD</h3>
+              <span class="skill-count mono">4</span>
+            </div>
+            <ul class="pills pills-accent">
+              <li>Playwright</li>
+              <li>Jenkins (CI/CD)</li>
+              <li>Windows Batch Scripting (.bat)</li>
+              <li>AI-Assisted Debugging</li>
+            </ul>
+          </div>
+
+          <div class="card skill-group reveal">
+            <div class="skill-group-head">
+              <h3>API &amp; Databases</h3>
+              <span class="skill-count mono">3</span>
+            </div>
+            <ul class="pills">
+              <li>Postman</li>
+              <li>Swagger</li>
+              <li>MySQL</li>
+            </ul>
+          </div>
+
+          <div class="card skill-group reveal">
+            <div class="skill-group-head">
+              <h3>Dev &amp; Tools</h3>
+              <span class="skill-count mono">9</span>
+            </div>
+            <ul class="pills pills-accent">
+              <li>JavaScript</li>
+              <li>Java</li>
+              <li>CSS</li>
+              <li>Git</li>
+              <li>Sourcetree</li>
+              <li>Firebase</li>
+              <li>VS Code</li>
+              <li>Trello</li>
+              <li>Excel</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QA SHOWCASE & CASE STUDIES -->
+    <section class="section section-bordered" id="projects">
+      <div class="container">
+        <div class="showcase-header reveal">
+          <div class="section-head">
+            <span class="section-kicker">QA Showcase</span>
+            <h2>Selected Case Studies &amp; Artifacts</h2>
+            <p class="lead">Sanitized examples of my test automation, deployment tooling, defect reporting, and backend validation work. No confidential or client data is shown.</p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter case studies by category">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All (4)</button>
+            <button type="button" class="filter-btn" data-filter="automation" aria-pressed="false">Automation</button>
+            <button type="button" class="filter-btn" data-filter="tooling" aria-pressed="false">Tooling</button>
+            <button type="button" class="filter-btn" data-filter="artifacts" aria-pressed="false">QA Artifacts</button>
+            <button type="button" class="filter-btn" data-filter="api" aria-pressed="false">API &amp; DB</button>
+          </div>
+        </div>
+
+        <div class="projects" id="projectsGrid">
+          <!-- Project 1 -->
+          <article class="card project reveal" data-category="automation">
+            <div class="project-top">
+              <span class="project-num mono">CASE 01 · AUTOMATION</span>
+              <ul class="tags"><li>Playwright</li><li>TypeScript</li><li>VS Code</li><li>Git</li></ul>
+            </div>
+            <h3>Automated HRIS Regression Suite <span class="muted">(Playwright + TypeScript)</span></h3>
+            <dl class="ps">
+              <div><dt>Problem</dt><dd>Repetitive manual regression checks before urgent payroll and HRIS releases.</dd></div>
+              <div><dt>Solution</dt><dd>Built modular Page Object Model (POM) Playwright scripts covering login, leave filing, and core user flows.</dd></div>
+            </dl>
+            <div class="project-actions">
+              <button class="toggle" type="button" aria-expanded="false" aria-controls="code1" data-toggle="code1" data-label-open="Hide Sample Script" data-label-closed="View Sample Script">
+                <span class="toggle-label">View Sample Script</span>
+                <svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </div>
+            <div class="collapsible" id="code1">
+              <div class="collapsible-inner">
+                <div class="code-block">
+                  <div class="code-head">
+                    <span>tests/login.spec.ts</span>
+                    <button type="button" class="copy" data-copy="code1-pre">Copy</button>
+                  </div>
+<pre id="code1-pre" tabindex="0" aria-label="Sample Playwright script"><code><span class="c">// pages/LoginPage.ts — Page Object</span>
+<span class="k">import</span> { <span class="t">Page</span>, <span class="t">Locator</span> } <span class="k">from</span> <span class="s">'@playwright/test'</span>;
+
+<span class="k">export class</span> <span class="t">LoginPage</span> {
+  <span class="k">readonly</span> username: <span class="t">Locator</span>;
+  <span class="k">readonly</span> password: <span class="t">Locator</span>;
+  <span class="k">readonly</span> submit: <span class="t">Locator</span>;
+
+  <span class="k">constructor</span>(<span class="k">private</span> page: <span class="t">Page</span>) {
+    <span class="k">this</span>.username = page.<span class="f">getByLabel</span>(<span class="s">'Username'</span>);
+    <span class="k">this</span>.password = page.<span class="f">getByLabel</span>(<span class="s">'Password'</span>);
+    <span class="k">this</span>.submit   = page.<span class="f">getByRole</span>(<span class="s">'button'</span>, { name: <span class="s">'Sign in'</span> });
+  }
+
+  <span class="k">async</span> <span class="f">login</span>(user: <span class="t">string</span>, pass: <span class="t">string</span>) {
+    <span class="k">await this</span>.page.<span class="f">goto</span>(<span class="s">'/login'</span>);
+    <span class="k">await this</span>.username.<span class="f">fill</span>(user);
+    <span class="k">await this</span>.password.<span class="f">fill</span>(pass);
+    <span class="k">await this</span>.submit.<span class="f">click</span>();
+  }
+}
+
+<span class="c">// tests/login.spec.ts</span>
+<span class="k">import</span> { test, expect } <span class="k">from</span> <span class="s">'@playwright/test'</span>;
+<span class="k">import</span> { <span class="t">LoginPage</span> } <span class="k">from</span> <span class="s">'../pages/LoginPage'</span>;
+
+<span class="f">test</span>(<span class="s">'employee can log in and see the dashboard'</span>, <span class="k">async</span> ({ page }) =&gt; {
+  <span class="k">const</span> login = <span class="k">new</span> <span class="t">LoginPage</span>(page);
+  <span class="k">await</span> login.<span class="f">login</span>(process.env.QA_USER!, process.env.QA_PASS!);
+
+  <span class="k">await</span> <span class="f">expect</span>(page).<span class="f">toHaveURL</span>(<span class="s">/dashboard/</span>);
+  <span class="k">await</span> <span class="f">expect</span>(page.<span class="f">getByRole</span>(<span class="s">'heading'</span>, { name: <span class="s">'Dashboard'</span> })).<span class="f">toBeVisible</span>();
+});</code></pre>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="card project reveal" data-category="tooling">
+            <div class="project-top">
+              <span class="project-num mono">CASE 02 · WORKFLOW TOOLING</span>
+              <ul class="tags"><li>Windows Batch (.bat)</li><li>Jenkins</li><li>MySQL</li></ul>
+            </div>
+            <h3>Automated Patch &amp; DB Deployment Utility <span class="muted">(Windows .bat + Jenkins)</span></h3>
+            <dl class="ps">
+              <div><dt>Problem</dt><dd>Manual database credential lookups and slow patch applications delayed QA environment setup.</dd></div>
+              <div><dt>Solution</dt><dd>Developed an on-demand Windows Batch (.bat) utility that reads server configs dynamically, applies fixes to target paths via Jenkins workflows, and scans MySQL logs for deployment errors.</dd></div>
+            </dl>
+            <div class="project-actions">
+              <button class="toggle" type="button" aria-expanded="false" aria-controls="flow2" data-toggle="flow2" data-label-open="Hide Execution Flow" data-label-closed="View Execution Flow">
+                <span class="toggle-label">View Execution Flow</span>
+                <svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </div>
+            <div class="collapsible" id="flow2">
+              <div class="collapsible-inner">
+                <div class="code-block">
+                  <div class="code-head">
+                    <span>deploy-qa-patch.bat (sanitized flow)</span>
+                    <button type="button" class="copy" data-copy="flow2-pre">Copy</button>
+                  </div>
+<pre id="flow2-pre" tabindex="0" aria-label="Sanitized batch deployment execution flow"><code><span class="c">:: 1. Load target environment config dynamically</span>
+[CONFIG]  Loaded QA target profile &amp; verified server path
+<span class="c">:: 2. Trigger Jenkins build &amp; pull latest patch package</span>
+[JENKINS] Job #418 succeeded — staged files copied to target dir
+<span class="c">:: 3. Execute SQL migration scripts against QA database</span>
+[MYSQL]   Applied 3 pending schema/data patches cleanly
+<span class="c">:: 4. Parse MySQL output log for errors before QA sign-off</span>
+[VERIFY]  0 ERROR entries found — QA environment ready for testing</code></pre>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="card project project-wide reveal" data-category="artifacts">
+            <div class="project-top">
+              <span class="project-num mono">CASE 03 · QA DOCUMENTATION</span>
+              <ul class="tags"><li>Test Case Design</li><li>Defect Tracking</li><li>MySQL</li></ul>
+            </div>
+            <h3>Interactive QA Artifacts <span class="muted">(Sample Test Case &amp; Bug Report)</span></h3>
+            <p class="project-desc">Sanitized, fictional payroll scenario showing how I structure test coverage, execute status tracking, and write developer-ready defect reports backed by SQL checks.</p>
+
+            <div class="workspace-shell">
+              <div class="workspace-bar">
+                <div class="tabs" role="tablist" aria-label="QA artifacts">
+                  <button class="tab active" role="tab" id="tab-a" aria-selected="true" aria-controls="panel-a" type="button">Sample Test Case Matrix</button>
+                  <button class="tab" role="tab" id="tab-b" aria-selected="false" aria-controls="panel-b" tabindex="-1" type="button">Sample Bug Report</button>
+                  <button class="tab" role="tab" id="tab-c" aria-selected="false" aria-controls="panel-c" tabindex="-1" type="button">Live QA Sandbox</button>
+                </div>
+                <span class="workspace-tag mono">sanitized · payroll-leave-suite</span>
+              </div>
+
+              <div class="tab-panel active" id="panel-a" role="tabpanel" aria-labelledby="tab-a">
+                <div class="matrix-toolbar">
+                  <p class="panel-note">Scenario: Payroll — Leave Balance Deduction</p>
+                  <div class="status-filters" role="group" aria-label="Filter test cases by status">
+                    <button type="button" class="status-filter active" data-status-filter="all" aria-pressed="true">All (4)</button>
+                    <button type="button" class="status-filter" data-status-filter="pass" aria-pressed="false">Pass (2)</button>
+                    <button type="button" class="status-filter" data-status-filter="fail" aria-pressed="false">Fail (1)</button>
+                    <button type="button" class="status-filter" data-status-filter="blocked" aria-pressed="false">Blocked (1)</button>
+                  </div>
+                </div>
+                <div class="table-wrap" tabindex="0" role="region" aria-label="Sample test case matrix (scrollable)">
+                  <table class="matrix">
+                    <thead><tr><th>ID</th><th>Module</th><th>Steps</th><th>Expected Result</th><th>Status</th></tr></thead>
+                    <tbody>
+                      <tr data-status="pass">
+                        <td data-label="ID" class="mono">TC-LV-001</td>
+                        <td data-label="Module">Leave Filing</td>
+                        <td data-label="Steps">1. Log in as employee with 10 vacation-leave days.<br />2. File 2 days of vacation leave.<br />3. Submit for approval.</td>
+                        <td data-label="Expected Result">Request is created as “Pending”; balance remains 10 until approved.</td>
+                        <td data-label="Status"><span class="status pass">Pass</span></td>
+                      </tr>
+                      <tr data-status="pass">
+                        <td data-label="ID" class="mono">TC-LV-002</td>
+                        <td data-label="Module">Leave Approval</td>
+                        <td data-label="Steps">1. Log in as manager.<br />2. Approve the pending 2-day request.<br />3. Open the employee leave ledger.</td>
+                        <td data-label="Expected Result">Balance is deducted to 8; ledger shows a single entry for the request.</td>
+                        <td data-label="Status"><span class="status pass">Pass</span></td>
+                      </tr>
+                      <tr data-status="fail">
+                        <td data-label="ID" class="mono">TC-LV-003</td>
+                        <td data-label="Module">Payroll Computation</td>
+                        <td data-label="Steps">1. File 3 days of unpaid leave.<br />2. Approve the request.<br />3. Run payroll for the cutoff.</td>
+                        <td data-label="Expected Result">Payslip deducts 3 days of daily rate; paid-leave balance is unchanged.</td>
+                        <td data-label="Status"><span class="status fail">Fail</span></td>
+                      </tr>
+                      <tr data-status="blocked">
+                        <td data-label="ID" class="mono">TC-LV-004</td>
+                        <td data-label="Module">Leave Filing</td>
+                        <td data-label="Steps">1. Log in with 1 remaining leave day.<br />2. Attempt to file 2 days of leave.</td>
+                        <td data-label="Expected Result">System blocks submission with an “Insufficient leave balance” message.</td>
+                        <td data-label="Status"><span class="status blocked">Blocked</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="tab-panel" id="panel-b" role="tabpanel" aria-labelledby="tab-b" hidden>
+                <div class="bug">
+                  <div class="bug-head">
+                    <span class="mono bug-id">BUG-0142</span>
+                    <h4>Approved unpaid leave is not deducted from payslip for the cutoff period</h4>
+                    <span class="severity">Severity: High</span>
+                  </div>
+                  <dl class="bug-grid">
+                    <div class="full"><dt>Environment</dt><dd>QA / Staging · Chrome (latest) · Windows 11 · Build 2.14.0-rc1 · MySQL 8.0</dd></div>
+                    <div class="full"><dt>Steps to Reproduce</dt>
+                      <dd><ol>
+                        <li>Log in as an employee and file 3 days of <em>Unpaid Leave</em> within the current cutoff.</li>
+                        <li>Log in as the manager and approve the request.</li>
+                        <li>As HR/Payroll, run payroll for the cutoff and open the generated payslip.</li>
+                      </ol></dd>
+                    </div>
+                    <div class="compare-box compare-expected"><dt>Expected Result</dt><dd>Payslip shows an “Unpaid Leave” deduction equal to 3 × daily rate.</dd></div>
+                    <div class="compare-box compare-actual"><dt>Actual Result</dt><dd>No deduction line is shown; net pay equals the full-cutoff amount.</dd></div>
+                    <div class="full"><dt>SQL Verification</dt>
+                      <dd>
+                        <p>Confirmed the approved leave record exists in MySQL but was not picked up by the payroll run:</p>
+                        <div class="code-block inline-code-wrap">
+                          <div class="code-head">
+                            <span>mysql · verification query</span>
+                            <button type="button" class="copy" data-copy="sql-verify-pre">Copy</button>
+                          </div>
+<pre id="sql-verify-pre" class="inline-code" tabindex="0" aria-label="SQL verification query"><code><span class="k">SELECT</span> l.leave_id, l.status, l.days, p.deduction_amount
+<span class="k">FROM</span> leave_requests l
+<span class="k">LEFT JOIN</span> payroll_items p <span class="k">ON</span> p.leave_id = l.leave_id
+<span class="k">WHERE</span> l.employee_id = <span class="s">1042</span> <span class="k">AND</span> l.status = <span class="s">'APPROVED'</span>;
+<span class="c">-- Result: status = APPROVED, days = 3, deduction_amount = NULL</span></code></pre>
+                        </div>
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+
+              <div class="tab-panel" id="panel-c" role="tabpanel" aria-labelledby="tab-c" hidden>
+                <div class="sandbox">
+                  <div class="sandbox-intro">
+                    <p class="panel-note">Interactive Leave &amp; Payroll Rule Simulator — test boundary, negative, and buggy-build scenarios live.</p>
+                    <div class="sandbox-presets" role="group" aria-label="Quick QA test presets">
+                      <button type="button" class="status-filter" data-preset="valid">Valid Paid Leave</button>
+                      <button type="button" class="status-filter" data-preset="exceed">Exceed Balance</button>
+                      <button type="button" class="status-filter" data-preset="negative">Negative Input</button>
+                      <button type="button" class="status-filter" data-preset="bug">Reproduce BUG-0142</button>
+                    </div>
+                  </div>
+
+                  <form class="sandbox-form" id="sandboxForm" novalidate>
+                    <div class="field">
+                      <label for="sbType">Leave Type</label>
+                      <select id="sbType">
+                        <option value="vacation">Vacation Leave (Paid)</option>
+                        <option value="unpaid">Unpaid Leave (Payroll Deduction)</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="sbBalance">Available Balance (days)</label>
+                      <input type="number" id="sbBalance" value="10" min="0" max="30" step="1" />
+                    </div>
+                    <div class="field">
+                      <label for="sbDays">Days Requested</label>
+                      <input type="number" id="sbDays" value="2" min="-5" max="30" step="1" />
+                    </div>
+                    <div class="field field-toggle">
+                      <label class="checkbox-label" for="sbBuggy">
+                        <input type="checkbox" id="sbBuggy" />
+                        <span>Simulate Build 2.14.0-rc1 (BUG-0142 active)</span>
+                      </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary sandbox-run">Run QA Assertion</button>
+                  </form>
+
+                  <div class="sandbox-output" id="sandboxOutput" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="card project project-wide reveal" data-category="api">
+            <div class="project-top">
+              <span class="project-num mono">CASE 04 · API &amp; DATABASE QA</span>
+              <ul class="tags"><li>Postman</li><li>Swagger</li><li>MySQL</li></ul>
+            </div>
+            <h3>API &amp; Backend Validation Workflow</h3>
+            <p class="project-desc">Validating REST endpoints with Postman and Swagger, then verifying data integrity directly against MySQL tables to catch silent backend bugs before UI integration.</p>
+            <ol class="flow">
+              <li><strong>Review Swagger contract</strong><span>Inspect required fields, auth headers, schema types, and expected status codes.</span></li>
+              <li><strong>Run Postman collections</strong><span>Test positive payloads, invalid tokens, boundary values, and duplicate requests.</span></li>
+              <li><strong>Assert HTTP responses</strong><span>Validate status codes, JSON structure, error messages, and response latency.</span></li>
+              <li><strong>Cross-check MySQL tables</strong><span>Query affected tables to confirm rows were inserted, updated, or rolled back cleanly.</span></li>
+            </ol>
+            <div class="project-actions">
+              <button class="toggle" type="button" aria-expanded="false" aria-controls="api4" data-toggle="api4" data-label-open="Hide Sample API Check" data-label-closed="View Sample API Check">
+                <span class="toggle-label">View Sample API Check</span>
+                <svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </div>
+            <div class="collapsible" id="api4">
+              <div class="collapsible-inner">
+                <div class="code-block">
+                  <div class="code-head">
+                    <span>postman test script + mysql assertion</span>
+                    <button type="button" class="copy" data-copy="api4-pre">Copy</button>
+                  </div>
+<pre id="api4-pre" tabindex="0" aria-label="Sample Postman assertion and SQL check"><code><span class="c">// Postman Tests tab — POST /api/v1/leaves</span>
+pm.<span class="f">test</span>(<span class="s">'returns 201 Created with pending leave status'</span>, () =&gt; {
+  pm.response.<span class="f">to.have.status</span>(<span class="s">201</span>);
+  <span class="k">const</span> body = pm.response.<span class="f">json</span>();
+  pm.<span class="f">expect</span>(body.status).<span class="f">to.eql</span>(<span class="s">'PENDING'</span>);
+  pm.<span class="f">expect</span>(body.days_requested).<span class="f">to.eql</span>(<span class="s">2</span>);
+});
+
+<span class="c">-- MySQL follow-up check (ensure balance isn't prematurely deducted)</span>
+<span class="k">SELECT</span> remaining_days <span class="k">FROM</span> employee_leave_balances <span class="k">WHERE</span> employee_id = <span class="s">1042</span>;</code></pre>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- QA Proof Strip + Live In-Browser Smoke Runner -->
+        <div class="qa-proof card reveal">
+          <div class="qa-proof-main">
+            <div class="qa-proof-text">
+              <div class="qa-proof-badge mono">SELF-TESTED PORTFOLIO</div>
+              <p>This site includes its own <strong>Playwright + TypeScript</strong> automation suite covering smoke, navigation, responsive layouts, and WCAG 2.1 accessibility across 5 desktop &amp; mobile browser profiles.</p>
+            </div>
+            <button type="button" class="btn-run-qa" id="runLiveQaBtn" aria-expanded="false" aria-controls="liveQaLog">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span>Run Live Check</span>
+            </button>
+          </div>
+          <div class="qa-console" id="liveQaLog" role="region" aria-label="Live QA check output" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK EXPERIENCE -->
+    <section class="section section-alt" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Experience</span>
+          <h2>Work History</h2>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-item reveal">
+            <span class="timeline-dot active" aria-hidden="true"></span>
+            <div class="card exp-card">
+              <div class="tl-head">
+                <div>
+                  <div class="role-row">
+                    <h3>Quality Assurance Associate</h3>
+                    <span class="current-pill">Current</span>
+                  </div>
+                  <p class="company">Northeast Business Solutions</p>
+                </div>
+                <span class="date mono">July 2025 – Present</span>
+              </div>
+              <ul class="bullets">
+                <li>Executed manual, functional, smoke, and regression testing across web, mobile, payroll, HRIS, and ERP systems in Agile sprints.</li>
+                <li>Built Playwright automation scripts and Windows batch (.bat) utilities to accelerate test execution and release readiness.</li>
+                <li>Validated APIs with Postman and Swagger, tracked commits via Sourcetree, and managed QA workflows in Trello.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="card exp-card">
+              <div class="tl-head">
+                <div>
+                  <h3>IT Helpdesk</h3>
+                  <p class="company">Land Transportation Office – Central Office</p>
+                </div>
+                <span class="date mono">July 2024 – June 2025</span>
+              </div>
+              <ul class="bullets">
+                <li>Delivered remote technical support across hardware, software, and network issues.</li>
+                <li>Managed enterprise account access, password resets, and VPN troubleshooting.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section section-bordered" id="education">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Education</span>
+          <h2>Academic Background</h2>
+        </div>
+        <div class="grid grid-2">
+          <article class="card edu reveal">
+            <span class="date mono">2020 – 2024</span>
+            <h3>Bachelor of Science in Computer Engineering</h3>
+            <p class="company">Systems Technology Institute</p>
+            <p class="edu-honor">GPA: 1.4 · Cum Laude</p>
+          </article>
+          <article class="card edu reveal">
+            <span class="date mono">2018 – 2020</span>
+            <h3>Senior High School (STEM)</h3>
+            <p class="company">Ebenezer Christian Academy</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="contact card reveal">
+          <div class="contact-copy">
+            <span class="section-kicker">Contact</span>
+            <h2>Open to QA &amp; Test Automation opportunities.</h2>
+            <p class="lead">Looking for a QA Engineer who bridges manual precision, Playwright automation, and backend SQL checks? Reach out directly.</p>
+          </div>
+          <div class="contact-list">
+            <div class="contact-group">
+              <a href="mailto:cuenzajustin18@gmail.com" class="contact-item">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <span>cuenzajustin18@gmail.com</span>
+              </a>
+              <button type="button" class="copy-email-btn" id="copyEmailBtn" data-copy-text="cuenzajustin18@gmail.com" aria-label="Copy email address">Copy</button>
+            </div>
+            <a href="tel:+639384410508" class="contact-item">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>+63 938 441 0508</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Justin Cuenza · Norzagaray, Bulacan, Philippines</p>
+      <div class="socials">
+        <!-- Edit your GitHub and LinkedIn URLs inside LINKS in script.js -->
+        <a href="https://github.com/CSF-ui" id="githubLink" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        </a>
+        <a href="#" id="linkedinLink" aria-label="LinkedIn" title="LinkedIn (placeholder)" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        </a>
+        <a href="mailto:cuenzajustin18@gmail.com" aria-label="Email Justin Cuenza">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top, QA X-Ray HUD, Command Palette & live toast -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" hidden>
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <aside class="xray-hud" id="xrayHud" aria-label="QA X-Ray live telemetry" hidden>
+    <div class="xray-hud-head">
+      <span class="mono xray-hud-title">QA X-RAY INSPECTOR</span>
+      <button type="button" class="xray-hud-close" id="xrayClose" aria-label="Close QA X-Ray Inspector">×</button>
+    </div>
+    <dl class="xray-metrics mono">
+      <div><dt>Viewport</dt><dd id="xrayViewport">—</dd></div>
+      <div><dt>Breakpoint</dt><dd id="xrayBp">—</dd></div>
+      <div><dt>Overflow</dt><dd id="xrayOverflow">—</dd></div>
+      <div><dt>Images</dt><dd id="xrayImages">—</dd></div>
+    </dl>
+  </aside>
+
+  <div class="cmd-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="cmdInput" placeholder="Jump to a section or run a QA action..." autocomplete="off" aria-label="Search commands" />
+        <kbd class="mono cmd-esc">ESC</kbd>
+      </div>
+      <ul class="cmd-list" id="cmdList" role="listbox" aria-label="Available commands"></ul>
+      <div class="cmd-footer mono">
+        <span>↑↓ navigate</span>
+        <span>↵ execute</span>
+        <span>esc close</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
