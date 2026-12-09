@@ -44,7 +44,8 @@ test.describe('Accessibility & Quality @a11y @regression', () => {
     test.slow();
     await page.locator('#themeToggle').click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-    await page.addStyleTag({ content: '.reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}' });
+    await expect(page.locator('html')).not.toHaveClass(/theme-transition/);
+    await page.addStyleTag({ content: '*{transition:none!important;animation:none!important}.reveal{opacity:1!important;transform:none!important;filter:none!important}' });
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
     expect(
