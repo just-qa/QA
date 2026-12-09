@@ -6,3 +6,6 @@ playwright-report/
 dist/
 .firebase/
 .env
+.venv/
+__pycache__/
+.pytest_cache/
