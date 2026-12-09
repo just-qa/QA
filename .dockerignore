@@ -1,0 +1,10 @@
+node_modules
+.git
+.venv
+.pytest_cache
+__pycache__
+dist
+qa/reports
+playwright-report
+.firebase
+.env
