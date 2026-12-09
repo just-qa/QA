@@ -13,6 +13,8 @@ export function CommandPalette({ onReplay, onToggleXray }: { onReplay: () => voi
     { label: 'Replay Opening QA Animation', tag: 'QA Action', keywords: 'intro opening preloader boot animation replay', run: onReplay },
     { label: 'Run Live QA Smoke Check', tag: 'QA Action', keywords: 'test smoke check playwright verify', run: () => emit('app:run-live-check') },
     { label: 'Toggle QA X-Ray Inspector', tag: 'QA Action', keywords: 'xray layout blueprint telemetry debug overflow', run: onToggleXray },
+    { label: 'Cycle Accent Theme', tag: 'Theme', keywords: 'accent color theme cobalt emerald violet amber', run: () => emit('app:cycle-accent') },
+    { label: 'Toggle Light / Dark Mode', tag: 'Theme', keywords: 'theme light dark mode appearance', run: () => emit('app:toggle-theme') },
     { label: 'Open Live QA Sandbox (Payroll Simulator)', tag: 'QA Action', keywords: 'sandbox playground leave simulator bug 0142', run: () => emit('app:open-tab', 'c') },
     { label: 'Open Sample Bug Report (BUG-0142)', tag: 'QA Action', keywords: 'bug defect sql report unpaid leave', run: () => emit('app:open-tab', 'b') },
     { label: 'View Playwright Sample Script', tag: 'QA Action', keywords: 'code script playwright pom typescript login', run: () => emit('app:open-code1') },

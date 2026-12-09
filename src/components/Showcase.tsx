@@ -5,10 +5,11 @@ import {
 } from '../data/content';
 import { API4_HTML, CODE1_HTML, FLOW2_HTML, SQLVERIFY_HTML } from '../data/snippets';
 import { pulseRouteLoader, useCopy, useEvent } from '../hooks';
+import { Link } from '../router';
 
 type TabKey = 'a' | 'b' | 'c';
 
-function CodeBlock({ id, file, html, label, inline }: { id: string; file: string; html: string; label: string; inline?: boolean }) {
+export function CodeBlock({ id, file, html, label, inline }: { id: string; file: string; html: string; label: string; inline?: boolean }) {
   const [text, copy] = useCopy('Copy');
   const ref = useRef<HTMLPreElement>(null);
   return (
@@ -33,6 +34,14 @@ function Toggle({ id, open, onToggle, openText, closedText }: { id: string; open
         <svg className="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
       </button>
     </div>
+  );
+}
+
+function CaseLink({ slug, navigate }: { slug: string; navigate: (to: string) => void }) {
+  return (
+    <Link to={`/case/${slug}`} navigate={navigate} className="case-link">
+      Read full case study <span aria-hidden="true">→</span>
+    </Link>
   );
 }
 
@@ -232,7 +241,7 @@ function LiveQaRunner() {
   );
 }
 
-export function Showcase() {
+export function Showcase({ navigate }: { navigate: (to: string) => void }) {
   const [filter, setFilter] = useState<FilterKey>('all');
   const [tab, setTab] = useState<TabKey>('a');
   const [open, setOpen] = useState<Record<string, boolean>>({});
@@ -311,6 +320,7 @@ export function Showcase() {
               <div><dt>Solution</dt><dd>Built modular Page Object Model (POM) Playwright scripts covering login, leave filing, and core user flows.</dd></div>
             </dl>
             <Toggle id="code1" open={!!open.code1} onToggle={() => toggle('code1')} openText="Hide Sample Script" closedText="View Sample Script" />
+            <CaseLink slug="hris-regression" navigate={navigate} />
             <Collapsible id="code1" open={!!open.code1}>
               <CodeBlock id="code1-pre" file="tests/login.spec.ts" html={CODE1_HTML} label="Sample Playwright script" />
             </Collapsible>
@@ -327,6 +337,7 @@ export function Showcase() {
               <div><dt>Solution</dt><dd>Developed an on-demand Windows Batch (.bat) utility that reads server configs dynamically, applies fixes to target paths via Jenkins workflows, and scans MySQL logs for deployment errors.</dd></div>
             </dl>
             <Toggle id="flow2" open={!!open.flow2} onToggle={() => toggle('flow2')} openText="Hide Execution Flow" closedText="View Execution Flow" />
+            <CaseLink slug="patch-deployment" navigate={navigate} />
             <Collapsible id="flow2" open={!!open.flow2}>
               <CodeBlock id="flow2-pre" file="deploy-qa-patch.bat (sanitized flow)" html={FLOW2_HTML} label="Sanitized batch deployment execution flow" />
             </Collapsible>
@@ -365,6 +376,7 @@ export function Showcase() {
               <div className={`tab-panel${tab === 'b' ? ' active' : ''}`} id="panel-b" role="tabpanel" aria-labelledby="tab-b" hidden={tab !== 'b'}><BugReport /></div>
               <div className={`tab-panel${tab === 'c' ? ' active' : ''}`} id="panel-c" role="tabpanel" aria-labelledby="tab-c" hidden={tab !== 'c'}><Sandbox /></div>
             </div>
+            <CaseLink slug="qa-artifacts" navigate={navigate} />
           </article>
 
           <article className="card project project-wide reveal" data-category="api" hidden={!show('api')}>
@@ -378,6 +390,7 @@ export function Showcase() {
               {API_FLOW.map((s) => <li key={s.title}><strong>{s.title}</strong><span>{s.text}</span></li>)}
             </ol>
             <Toggle id="api4" open={!!open.api4} onToggle={() => toggle('api4')} openText="Hide Sample API Check" closedText="View Sample API Check" />
+            <CaseLink slug="api-validation" navigate={navigate} />
             <Collapsible id="api4" open={!!open.api4}>
               <CodeBlock id="api4-pre" file="postman test script + mysql assertion" html={API4_HTML} label="Sample Postman assertion and SQL check" />
             </Collapsible>

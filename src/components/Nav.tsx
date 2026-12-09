@@ -2,9 +2,17 @@ import { useEffect, useRef, useState } from 'react';
 import { NAV_LINKS } from '../data/content';
 import { emit, pulseRouteLoader, useScrollSpy, useScrollState } from '../hooks';
 
-type Props = { xray: boolean; onToggleXray: () => void; onReplay: () => void };
+type Props = {
+  xray: boolean;
+  onToggleXray: () => void;
+  onReplay: () => void;
+  theme: 'dark' | 'light';
+  onToggleTheme: () => void;
+  accent: string;
+  onCycleAccent: () => void;
+};
 
-export function Nav({ xray, onToggleXray, onReplay }: Props) {
+export function Nav({ xray, onToggleXray, onReplay, theme, onToggleTheme, accent, onCycleAccent }: Props) {
   const { scrolled, showBrand, progress } = useScrollState();
   const [open, setOpen] = useState(false);
   const [pulse, setPulse] = useState(false);
@@ -85,6 +93,16 @@ export function Nav({ xray, onToggleXray, onReplay }: Props) {
           <button type="button" className="cmd-trigger" id="cmdTrigger" aria-label="Open command palette (Ctrl+K)" aria-haspopup="dialog" aria-controls="cmdModal" onClick={() => emit('app:palette-open')}>
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
             <kbd className="mono">{isMac ? '⌘ K' : 'Ctrl K'}</kbd>
+          </button>
+          <button type="button" className="theme-trigger" id="accentTrigger" aria-label={`Cycle accent color (current: ${accent})`} title={`Accent: ${accent}`} onClick={onCycleAccent}>
+            <span className="accent-swatch" aria-hidden="true" />
+          </button>
+          <button type="button" className="theme-trigger" id="themeToggle" aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} onClick={onToggleTheme}>
+            {theme === 'dark' ? (
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
+            ) : (
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+            )}
           </button>
           <button type="button" className="xray-trigger" id="xrayTrigger" aria-pressed={xray} aria-label="Toggle QA X-Ray Inspector" onClick={onToggleXray}>
             <span className="xray-dot" aria-hidden="true" />

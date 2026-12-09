@@ -61,7 +61,7 @@ export function useScrollSpy(ids: readonly string[]) {
 }
 
 /** Reveals every `.reveal` element on scroll, with a sweep for anything skipped by fast scrolling. */
-export function useScrollReveal() {
+export function useScrollReveal(key: string) {
   useEffect(() => {
     const reveals = [...document.querySelectorAll<HTMLElement>('.reveal')];
     const observer = new IntersectionObserver(
@@ -98,11 +98,11 @@ export function useScrollReveal() {
       observer.disconnect();
       window.removeEventListener('scroll', sweep);
     };
-  }, []);
+  }, [key]);
 }
 
 /** Cursor-tracking spotlight on cards (skipped on touch / reduced motion). */
-export function useCardSpotlight() {
+export function useCardSpotlight(key: string) {
   useEffect(() => {
     if (window.matchMedia('(pointer: coarse)').matches || prefersReducedMotion()) return;
     const handlers: [HTMLElement, (e: PointerEvent) => void][] = [];
@@ -116,7 +116,7 @@ export function useCardSpotlight() {
       handlers.push([card, fn]);
     });
     return () => handlers.forEach(([el, fn]) => el.removeEventListener('pointermove', fn));
-  }, []);
+  }, [key]);
 }
 
 export function useCopy(label: string) {

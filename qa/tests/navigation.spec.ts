@@ -82,4 +82,12 @@ test.describe('Navigation @regression', () => {
     const scrollY = await page.evaluate(() => window.scrollY);
     expect(scrollY).toBe(0);
   });
+
+  test('PF-NAV-009 case study detail route opens and navigates back without reload', async ({ portfolio, page }) => {
+    await page.locator('a[href="/case/hris-regression"]').click();
+    await expect(page).toHaveURL(/\/case\/hris-regression$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Automated HRIS Regression Suite' })).toBeVisible();
+    await page.locator('#caseBack').click();
+    await expect(page).toHaveURL(/\/#projects$/);
+  });
 });

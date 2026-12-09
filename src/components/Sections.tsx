@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { EDUCATION, EXPERIENCE, LINKS, METRICS, PIPELINE, SKILL_GROUPS, STRENGTHS } from '../data/content';
 import { emit, pulseRouteLoader, showToast, useCopy } from '../hooks';
+import { Aurora, Marquee, Typer } from './HeroFx';
 
 const Icon = ({ children, size = 16 }: { children: React.ReactNode; size?: number }) => (
   <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
@@ -8,6 +10,7 @@ const Icon = ({ children, size = 16 }: { children: React.ReactNode; size?: numbe
 export function Hero() {
   return (
     <section className="hero" id="home">
+      <Aurora />
       <div className="container hero-inner">
         <div className="hero-copy">
           <div className="hero-status-bar reveal">
@@ -22,6 +25,7 @@ export function Hero() {
           </div>
           <p className="hero-title reveal">Quality Assurance Associate <span className="sep" aria-hidden="true">/</span> Computer Engineer</p>
           <h1 className="reveal">Justin Cuenza</h1>
+          <Typer />
           <p className="hero-tagline reveal">Safeguarding web, mobile, HRIS, and payroll releases through manual precision, Playwright + TypeScript automation, API &amp; MySQL validation, and CI/CD workflow tooling.</p>
 
           <div className="hero-facts reveal">
@@ -88,6 +92,7 @@ export function Hero() {
           ))}
         </div>
       </div>
+      <Marquee />
     </section>
   );
 }
@@ -209,28 +214,89 @@ export function Education() {
 
 export function Contact() {
   const [label, copy] = useCopy('Copy');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
+
+  const onSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim()) || message.trim().length < 10) {
+      setStatus({ type: 'err', text: 'Please enter your name, a valid email, and a message (10+ characters).' });
+      return;
+    }
+    setSending(true);
+    setStatus(null);
+    try {
+      const { sendContactMessage } = await import('../lib/firebase');
+      await sendContactMessage({ name, email, message });
+      setStatus({ type: 'ok', text: 'Message sent! Saved to Firestore — I will reply shortly.' });
+      setName('');
+      setEmail('');
+      setMessage('');
+      showToast('Message delivered');
+    } catch {
+      setStatus({
+        type: 'err',
+        text: `Direct database write is currently unavailable. Please email ${LINKS.email} directly.`,
+      });
+    } finally {
+      setSending(false);
+    }
+  };
+
   return (
     <section className="section section-alt" id="contact">
       <div className="container">
         <div className="contact card reveal">
-          <div className="contact-copy">
-            <span className="section-kicker">Contact</span>
-            <h2>Open to QA &amp; Test Automation opportunities.</h2>
-            <p className="lead">Looking for a QA Engineer who bridges manual precision, Playwright automation, and backend SQL checks? Reach out directly.</p>
-          </div>
-          <div className="contact-list">
-            <div className="contact-group">
-              <a href={`mailto:${LINKS.email}`} className="contact-item">
-                <Icon size={18}><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></Icon>
-                <span>{LINKS.email}</span>
-              </a>
-              <button type="button" className="copy-email-btn" id="copyEmailBtn" aria-label="Copy email address" onClick={() => copy(LINKS.email, 'Email copied to clipboard')}>{label}</button>
+          <div className="contact-left">
+            <div className="contact-copy">
+              <span className="section-kicker">Contact</span>
+              <h2>Open to QA &amp; Test Automation opportunities.</h2>
+              <p className="lead">Looking for a QA Engineer who bridges manual precision, Playwright automation, and backend SQL checks? Send a note or reach out directly.</p>
             </div>
-            <a href={LINKS.phoneHref} className="contact-item">
-              <Icon size={18}><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" /></Icon>
-              <span>{LINKS.phone}</span>
-            </a>
+            <div className="contact-list">
+              <div className="contact-group">
+                <a href={`mailto:${LINKS.email}`} className="contact-item">
+                  <Icon size={18}><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></Icon>
+                  <span>{LINKS.email}</span>
+                </a>
+                <button type="button" className="copy-email-btn" id="copyEmailBtn" aria-label="Copy email address" onClick={() => copy(LINKS.email, 'Email copied to clipboard')}>{label}</button>
+              </div>
+              <a href={LINKS.phoneHref} className="contact-item">
+                <Icon size={18}><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" /></Icon>
+                <span>{LINKS.phone}</span>
+              </a>
+            </div>
           </div>
+
+          <form className="contact-form" id="contactForm" onSubmit={onSubmit} noValidate>
+            <div className="cf-row">
+              <div className="field">
+                <label htmlFor="cfName">Your Name</label>
+                <input id="cfName" type="text" placeholder="Jane Recruiter" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} required />
+              </div>
+              <div className="field">
+                <label htmlFor="cfEmail">Email Address</label>
+                <input id="cfEmail" type="email" placeholder="jane@company.com" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={120} required />
+              </div>
+            </div>
+            <div className="field">
+              <label htmlFor="cfMsg">Message</label>
+              <textarea id="cfMsg" rows={3} placeholder="Role details, interview availability, or project inquiry..." value={message} onChange={(e) => setMessage(e.target.value)} maxLength={2000} required />
+            </div>
+            <div className="cf-actions">
+              <button type="submit" className="btn btn-primary" disabled={sending}>
+                {sending ? 'Sending...' : 'Send Message'}
+              </button>
+              {status && (
+                <p className={`cf-status mono ${status.type === 'ok' ? 'cf-ok' : 'cf-err'}`} role="status">
+                  {status.text}
+                </p>
+              )}
+            </div>
+          </form>
         </div>
       </div>
     </section>
