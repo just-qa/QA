@@ -40,8 +40,11 @@ export function CommandPalette({ onReplay, onToggleXray }: { onReplay: () => voi
   };
   const execute = (i: number) => {
     const cmd = filtered[i];
+    document.body.style.overflow = '';
     setOpen(false);
-    if (cmd) cmd.run();
+    if (cmd) {
+      requestAnimationFrame(() => cmd.run());
+    }
   };
 
   useEvent('app:palette-open', openPalette);

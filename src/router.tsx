@@ -1,21 +1,39 @@
 import { useCallback, useEffect, useState, type AnchorHTMLAttributes, type MouseEvent } from 'react';
 
-/** Minimal History-API router (no dependency). Firebase rewrites all paths to index.html. */
+const BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+
+const stripBase = (pathname: string) => {
+  if (BASE && pathname.startsWith(BASE)) {
+    const rest = pathname.slice(BASE.length);
+    return rest.startsWith('/') ? rest : `/${rest}`;
+  }
+  return pathname || '/';
+};
+
+const withBase = (to: string) => {
+  if (!BASE || !to.startsWith('/')) return to;
+  return `${BASE}${to}`;
+};
+
+/** Minimal History-API router (no dependency). Works at root (Firebase) and /QA/ (GitHub Pages). */
 export function usePath() {
-  const [path, setPath] = useState(() => window.location.pathname);
+  const [path, setPath] = useState(() => stripBase(window.location.pathname));
   useEffect(() => {
-    const onPop = () => setPath(window.location.pathname);
+    const onPop = () => setPath(stripBase(window.location.pathname));
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
   const navigate = useCallback((to: string) => {
-    if (to !== window.location.pathname + window.location.hash) window.history.pushState(null, '', to);
-    setPath(window.location.pathname);
-    const hash = to.split('#')[1];
-    requestAnimationFrame(() => {
-      if (hash) document.getElementById(hash)?.scrollIntoView({ behavior: 'auto' });
+    const target = withBase(to);
+    if (target !== window.location.pathname + window.location.hash) {
+      window.history.pushState(null, '', target);
+    }
+    const [rawPath, hash] = to.split('#');
+    setPath(rawPath || '/');
+    window.setTimeout(() => {
+      if (hash) document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' });
       else window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-    });
+    }, 50);
   }, []);
   return { path, navigate };
 }
@@ -25,7 +43,7 @@ type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { to: string; navigat
 export function Link({ to, navigate, onClick, ...rest }: LinkProps) {
   return (
     <a
-      href={to}
+      href={withBase(to)}
       {...rest}
       onClick={(e: MouseEvent<HTMLAnchorElement>) => {
         onClick?.(e);
