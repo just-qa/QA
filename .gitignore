@@ -1,6 +1,7 @@
 node_modules/
 qa/reports/
-test-results/
+test-results/*
+!test-results/summary.json
 playwright-report/
 dist/
 .firebase/

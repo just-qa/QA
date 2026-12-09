@@ -16,6 +16,7 @@ export default defineConfig({
     ['list'],
     ['html', { outputFolder: 'qa/reports/html', open: 'never' }],
     ['junit', { outputFile: 'qa/reports/junit.xml' }],
+    ['./qa/reporters/summary-reporter.ts'],
   ],
   use: {
     baseURL: BASE_URL,
