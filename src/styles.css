@@ -2283,30 +2283,23 @@ body.qa-xray .card {
   color: var(--text);
 }
 
-/* Crisp 60fps GPU Reveal & Gentle Scroll Re-Focus Animation */
+/* Crisp 60fps GPU Reveal & Zero-Jump Scroll Re-Focus Highlight */
 .js .reveal {
   opacity: 0;
-  transform: translateY(22px) scale(0.988);
-  transition: opacity 0.62s var(--ease-out), transform 0.62s var(--ease-out);
+  transform: translateY(20px);
+  transition: opacity 0.58s var(--ease-out), transform 0.58s var(--ease-out);
   will-change: opacity, transform;
 }
 .js .reveal.visible {
   opacity: 1;
   transform: none;
 }
-.js .reveal.re-focus {
-  animation: scroll-settle 0.5s var(--ease-out) both;
-}
 .js .card.re-focus::after {
-  animation: hairline-ping 0.65s var(--ease-out) both;
-}
-@keyframes scroll-settle {
-  0% { opacity: 0.86; transform: translateY(8px) scale(0.994); }
-  100% { opacity: 1; transform: none; }
+  animation: hairline-ping 0.75s var(--ease-out) both;
 }
 @keyframes hairline-ping {
   0% { opacity: 0; }
-  35% { opacity: 0.9; }
+  35% { opacity: 0.85; }
   100% { opacity: 0; }
 }
 

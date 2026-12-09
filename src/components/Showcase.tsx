@@ -266,18 +266,28 @@ export function Showcase({ navigate }: { navigate: (to: string) => void }) {
     document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
   });
 
+  const didMount = useRef(false);
   useEffect(() => {
-    // Re-trigger card entrance animation whenever the filter changes.
+    // Only animate card re-entry when the user actively switches filter (not on initial mount)
+    if (!didMount.current) {
+      didMount.current = true;
+      return;
+    }
     let order = 0;
-    document.querySelectorAll<HTMLElement>('#projectsGrid .project').forEach((c) => {
+    const els = [...document.querySelectorAll<HTMLElement>('#projectsGrid .project')];
+    els.forEach((c) => {
       c.classList.remove('filter-enter');
       if (c.hidden) return;
       c.classList.add('visible');
-      c.style.setProperty('--stagger', `${order * 45}ms`);
+      c.style.setProperty('--stagger', `${order * 40}ms`);
       void c.offsetWidth;
       c.classList.add('filter-enter');
       order += 1;
     });
+    const cleanup = window.setTimeout(() => {
+      els.forEach((c) => c.classList.remove('filter-enter'));
+    }, 500);
+    return () => clearTimeout(cleanup);
   }, [filter]);
 
   const onTabKey = (e: React.KeyboardEvent, i: number) => {
