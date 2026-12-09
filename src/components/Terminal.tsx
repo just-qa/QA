@@ -97,10 +97,13 @@ export function Terminal() {
           ];
         }
         case 'contact': return [
-          { text: `email  ${LINKS.email}`, tone: 'accent' },
-          { text: `phone  ${LINKS.phone}` },
-          { text: `github ${LINKS.github}` },
+          { text: `email    ${LINKS.email}`, tone: 'accent' },
+          { text: `phone    ${LINKS.phone}` },
+          { text: `github   ${LINKS.github}` },
           { text: `linkedin ${LINKS.linkedin}` },
+          { text: `facebook ${LINKS.facebook}` },
+          { text: `viber    ${LINKS.viber}` },
+          { text: `telegram ${LINKS.telegram}` },
         ];
         case 'resume':
           window.setTimeout(() => document.getElementById('resumeBtn')?.click(), 200);

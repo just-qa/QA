@@ -1,6 +1,9 @@
 export const LINKS = {
   github: 'https://github.com/just-qa',
   linkedin: 'https://www.linkedin.com/in/justin-cuenza-9609a92b2',
+  facebook: 'https://www.facebook.com/share/1MAit9X9yQ/?mibextid=wwXIfr',
+  viber: 'https://viber.me/639384410508',
+  telegram: 'https://t.me/erujs22',
   resume: 'assets/Cuenza_Justin_Resume.pdf',
   email: 'cuenzajustin18@gmail.com',
   gmailCompose: 'https://mail.google.com/mail/?view=cm&fs=1&to=cuenzajustin18@gmail.com',

@@ -359,6 +359,15 @@ export function Footer() {
           <a href={LINKS.linkedin} id="linkedinLink" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" /></svg>
           </a>
+          <a href={LINKS.facebook} id="facebookLink" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.88v2.27h3.33l-.53 3.49h-2.8V24C19.61 23.08 24 18.09 24 12.07z" /></svg>
+          </a>
+          <a href={LINKS.viber} id="viberLink" aria-label="Viber" title="Viber" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M11.4 0C5.54 0 1.2 3.88 1.2 9.48c0 2.9 1.15 5.47 3.22 7.22v3.6c0 .56.63.9 1.09.58l3.25-2.25c.85.2 1.73.31 2.64.31 5.86 0 10.2-3.88 10.2-9.46C21.6 3.88 17.26 0 11.4 0zm5.34 13.78c-.23.64-1.33 1.23-1.85 1.31-.47.07-1.08.1-1.75-.11-.41-.13-.93-.3-1.6-.59-2.82-1.22-4.66-4.07-4.8-4.26-.14-.19-1.15-1.53-1.15-2.92s.73-2.07.99-2.35c.26-.28.56-.35.75-.35h.54c.17 0 .41-.07.64.49.23.56.8 1.94.87 2.08.07.14.12.31.02.5-.1.19-.14.31-.28.47-.14.16-.3.37-.42.5-.14.14-.29.29-.12.57.16.28.73 1.21 1.58 1.96 1.08.96 2 1.26 2.28 1.4.28.14.45.12.61-.07.16-.19.7-.82.89-1.1.19-.28.38-.23.64-.14.26.09 1.64.77 1.92.91.28.14.47.21.54.33.07.12.07.69-.16 1.33z" /></svg>
+          </a>
+          <a href={LINKS.telegram} id="telegramLink" aria-label="Telegram" title="Telegram" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M11.94 0A12 12 0 1 0 24 12 12 12 0 0 0 11.94 0zm5.89 8.19-1.97 9.28c-.15.66-.54.82-1.09.51l-3-2.21-1.45 1.39c-.16.16-.3.3-.61.3l.22-3.05 5.56-5.02c.24-.21-.05-.33-.37-.12l-6.87 4.33-2.96-.92c-.64-.2-.66-.64.14-.95l11.57-4.46c.54-.19 1.01.13.83.92z" /></svg>
+          </a>
           <a href={LINKS.gmailCompose} aria-label="Email Justin Cuenza via Gmail" title="Email via Gmail" target="_blank" rel="noopener noreferrer">
             <Icon size={19}><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></Icon>
           </a>
