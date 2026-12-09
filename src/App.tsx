@@ -9,6 +9,7 @@ import { QualityDashboard } from './components/QualityDashboard';
 import { CaseStudyPage } from './components/CaseStudyPage';
 import { CommandPalette } from './components/CommandPalette';
 import { BackToTop, Toast, XrayHud } from './components/Overlays';
+import { AmbientNetwork } from './components/AmbientNetwork';
 import { prefersReducedMotion, showToast, useCardSpotlight, useEvent, useScrollReveal, useScrollState } from './hooks';
 import { usePath } from './router';
 
@@ -97,6 +98,7 @@ export default function App() {
   return (
     <>
       {introVisible && <Preloader key={introKey} onFinish={() => setIntroVisible(false)} />}
+      <AmbientNetwork />
       <a className="skip-link" href="#main">Skip to content</a>
       <Nav
         xray={xray}
