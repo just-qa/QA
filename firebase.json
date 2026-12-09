@@ -16,6 +16,18 @@
     ],
     "headers": [
       {
+        "source": "/index.html",
+        "headers": [
+          { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+        ]
+      },
+      {
+        "source": "/assets/*.@(js|css)",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        ]
+      },
+      {
         "source": "**/*.@(jpg|jpeg|png|webp|svg|pdf)",
         "headers": [
           { "key": "Cache-Control", "value": "public, max-age=86400" }
