@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Preloader } from './components/Preloader';
 import { Nav } from './components/Nav';
 import { About, Contact, Education, Experience, Footer, Hero, Skills } from './components/Sections';
+import { LiveQaPipeline } from './components/LiveQaPipeline';
 import { Showcase } from './components/Showcase';
 import { Terminal } from './components/Terminal';
 import { QualityDashboard } from './components/QualityDashboard';
@@ -108,6 +109,7 @@ export default function App() {
       />
       <main id="main">
         <Hero />
+        <LiveQaPipeline />
         <About />
         <Skills />
         <Showcase navigate={navigate} />
