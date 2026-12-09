@@ -139,7 +139,7 @@ export function Terminal() {
               id="termInput"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder={busy ? 'running...' : 'type a command, e.g. help'}
+              placeholder={busy ? 'running...' : 'tap a command below or type help'}
               autoComplete="off"
               spellCheck={false}
               disabled={busy}

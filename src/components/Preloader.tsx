@@ -81,7 +81,7 @@ export function Preloader({ onFinish }: Props) {
         <div className="preloader-readout">
           <div className={`preloader-status mono${step === 2 ? ' passed' : ''}`} id="preloaderStatus">{STATUS[step]}</div>
           <div className="preloader-bar" aria-hidden="true"><div className="preloader-fill" id="preloaderFill" /></div>
-          <div className="preloader-hint mono">click anywhere to skip</div>
+          <div className="preloader-hint mono">tap or click anywhere to skip</div>
         </div>
       </div>
     </div>

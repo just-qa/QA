@@ -47,7 +47,16 @@ export function CommandPalette({ onReplay, onToggleXray }: { onReplay: () => voi
   useEvent('app:palette-open', openPalette);
 
   useEffect(() => {
-    if (open) inputRef.current?.focus();
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    // Only auto-focus input on desktop/laptop so mobile doesn't immediately cover the list with a keyboard
+    if (!window.matchMedia('(pointer: coarse)').matches) {
+      inputRef.current?.focus();
+    }
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
   }, [open]);
 
   useEffect(() => {
@@ -72,7 +81,7 @@ export function CommandPalette({ onReplay, onToggleXray }: { onReplay: () => voi
             ref={inputRef}
             type="text"
             id="cmdInput"
-            placeholder="Jump to a section or run a QA action..."
+            placeholder="Search sections, resume, or QA demos..."
             autoComplete="off"
             aria-label="Search commands"
             value={query}
@@ -83,7 +92,20 @@ export function CommandPalette({ onReplay, onToggleXray }: { onReplay: () => voi
               else if (e.key === 'Enter' && filtered.length) { e.preventDefault(); execute(index); }
             }}
           />
-          <kbd className="mono cmd-esc">ESC</kbd>
+          <button
+            type="button"
+            className="cmd-close"
+            id="cmdClose"
+            aria-label="Close quick menu"
+            title="Close (Esc)"
+            onClick={close}
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+            <span className="cmd-close-label">Close</span>
+          </button>
         </div>
         <ul className="cmd-list" id="cmdList" role="listbox" aria-label="Available commands">
           {filtered.length === 0 && <li className="cmd-empty">No matching commands.</li>}
@@ -94,7 +116,10 @@ export function CommandPalette({ onReplay, onToggleXray }: { onReplay: () => voi
             </li>
           ))}
         </ul>
-        <div className="cmd-footer mono"><span>↑↓ navigate</span><span>↵ execute</span><span>esc close</span></div>
+        <div className="cmd-footer mono">
+          <span className="cmd-hints-desktop"><span>↑↓ navigate</span><span>↵ select</span><span>Esc close</span></span>
+          <span className="cmd-hints-mobile">Tap any item to jump · Tap Close to exit</span>
+        </div>
       </div>
     </div>
   );

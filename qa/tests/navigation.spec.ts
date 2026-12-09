@@ -46,12 +46,17 @@ test.describe('Navigation @regression', () => {
     await expect(page.locator('#linkedinLink')).toHaveAttribute('rel', /noopener/);
   });
 
-  test('PF-NAV-006 command palette opens, filters commands, and closes on Escape', async ({ portfolio, page }) => {
+  test('PF-NAV-006 command palette opens, filters commands, and closes via Close button or Escape', async ({ portfolio, page }) => {
     const modal = page.locator('#cmdModal');
     await page.locator('#cmdTrigger').click();
     await expect(modal).toBeVisible();
     await page.locator('#cmdInput').fill('BUG-0142');
     await expect(page.locator('#cmdList .cmd-item')).toHaveCount(1);
+    await page.locator('#cmdClose').click();
+    await expect(modal).toBeHidden();
+
+    await page.locator('#cmdTrigger').click();
+    await expect(modal).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(modal).toBeHidden();
   });

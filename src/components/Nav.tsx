@@ -23,7 +23,12 @@ export function Nav({ xray, onToggleXray, onReplay, theme, onToggleTheme, accent
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const onOutside = (e: MouseEvent) => {
+      const nav = document.getElementById('nav');
+      if (open && nav && !nav.contains(e.target as Node)) setOpen(false);
+    };
     document.addEventListener('keydown', onKey);
+    document.addEventListener('click', onOutside);
     const onPulse = () => {
       clearTimeout(pulseTimer.current);
       setPulse(false);
@@ -35,9 +40,10 @@ export function Nav({ xray, onToggleXray, onReplay, theme, onToggleTheme, accent
     window.addEventListener('app:route-pulse', onPulse);
     return () => {
       document.removeEventListener('keydown', onKey);
+      document.removeEventListener('click', onOutside);
       window.removeEventListener('app:route-pulse', onPulse);
     };
-  }, []);
+  }, [open]);
 
   const onLink = () => {
     setOpen(false);

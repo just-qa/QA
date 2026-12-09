@@ -167,13 +167,28 @@ export function useCardSpotlight(key: string) {
 export function useCopy(label: string) {
   const [text, setText] = useState(label);
   const copy = async (value: string, toast: string) => {
+    let ok = false;
     try {
       await navigator.clipboard.writeText(value);
-      setText('Copied!');
-      showToast(toast);
+      ok = true;
     } catch {
-      setText('Press Ctrl+C');
+      // Fallback for mobile in-app browsers (e.g. Facebook/Instagram WebView)
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = value;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch {
+        ok = false;
+      }
     }
+    setText(ok ? 'Copied!' : 'Copy failed');
+    if (ok) showToast(toast);
     setTimeout(() => setText(label), 1800);
   };
   return [text, copy] as const;
