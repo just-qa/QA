@@ -5,7 +5,7 @@
   "description": "Portfolio website for Justin Cuenza with a Playwright + TypeScript QA automation framework",
   "scripts": {
     "serve": "vite build && vite preview --port 4173 --strictPort",
-    "build:site": "vite build",
+    "build:site": "node -e \"const fs=require('fs');if(fs.existsSync('test-results/summary.json')){fs.mkdirSync('public/test-results',{recursive:true});fs.copyFileSync('test-results/summary.json','public/test-results/summary.json');}\" && vite build",
     "deploy:firebase": "npm run build:site && firebase deploy --only hosting --project justin-cuenza-qa",
     "test": "playwright test",
     "test:smoke": "playwright test --grep @smoke",
