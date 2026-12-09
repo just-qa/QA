@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { prefersReducedMotion } from '../hooks';
 
 const PHRASES = [
-  'ships release confidence, not just bug reports',
-  'automates regression with Playwright + TypeScript',
-  'verifies the UI, the API and the database row',
-  'turns vague failures into developer-ready defects',
+  'Playwright + TypeScript E2E',
+  'Manual & Regression Precision',
+  'UI, REST API & MySQL Audits',
+  'WCAG 2.1 & CI/CD Quality Gates',
 ];
 
 /** Decorative typing line (hidden from assistive tech; the h1 + tagline carry the meaning). */
@@ -24,8 +24,8 @@ export function Typer() {
       char += deleting ? -1 : 1;
       setText(full.slice(0, char));
       let delay = deleting ? 22 : 46;
-      if (!deleting && char === full.length) { deleting = true; delay = 1700; }
-      else if (deleting && char === 0) { deleting = false; phrase = (phrase + 1) % PHRASES.length; delay = 380; }
+      if (!deleting && char === full.length) { deleting = true; delay = 1800; }
+      else if (deleting && char === 0) { deleting = false; phrase = (phrase + 1) % PHRASES.length; delay = 360; }
       timer = window.setTimeout(tick, delay);
     };
     timer = window.setTimeout(tick, 900);
@@ -34,7 +34,11 @@ export function Typer() {
 
   return (
     <p className="hero-typer mono" aria-hidden="true">
-      <span className="typer-prompt">$ qa-engineer</span> <span className="typer-text">{text}</span><span className="typer-caret" />
+      <span className="typer-prompt">$ qa</span>
+      <span className="typer-track">
+        <span className="typer-text">{text}</span>
+        <span className="typer-caret" />
+      </span>
     </p>
   );
 }

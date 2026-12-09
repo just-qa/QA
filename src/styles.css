@@ -2516,12 +2516,8 @@ html.theme-transition *::after {
   border-color: #059669;
 }
 :root[data-theme="light"] .hero-typer {
-  padding: 6px 12px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid var(--border);
-  width: fit-content;
-  max-width: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  border-color: var(--border);
   box-shadow: 0 2px 10px -6px rgba(15, 23, 42, 0.1);
 }
 
@@ -2842,21 +2838,43 @@ html.theme-transition *::after {
 }
 
 .hero-typer {
-  margin-top: 10px;
-  font-size: 13.5px;
+  margin-top: 12px;
+  padding: 0 12px;
+  height: 34px;
+  width: 100%;
+  max-width: 390px;
+  border-radius: 8px;
+  background: rgba(19, 23, 32, 0.65);
+  border: 1px solid var(--border);
+  font-size: clamp(11.5px, 3vw, 13px);
+  line-height: 1;
   color: var(--text-dim);
-  min-height: 22px;
   display: flex;
   align-items: center;
   gap: 8px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  overflow: hidden;
 }
-.typer-prompt { color: var(--blue); font-weight: 500; }
-.typer-text { color: var(--text); }
+.typer-prompt { color: var(--blue); font-weight: 600; flex-shrink: 0; }
+.typer-track {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+}
+.typer-text {
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .typer-caret {
   display: inline-block;
+  flex-shrink: 0;
+  margin-left: 2px;
   width: 7px;
-  height: 15px;
+  height: 14px;
   background: var(--emerald);
   animation: blink-caret 1s steps(2, start) infinite;
 }
