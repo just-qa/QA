@@ -39,9 +39,12 @@ class SummaryReporter implements Reporter {
       lastRun: new Date().toISOString(),
     };
 
-    const outPath = path.resolve(process.cwd(), 'test-results/summary.json');
-    fs.mkdirSync(path.dirname(outPath), { recursive: true });
-    fs.writeFileSync(outPath, `${JSON.stringify(summary, null, 2)}\n`);
+    const payload = `${JSON.stringify(summary, null, 2)}\n`;
+    for (const rel of ['test-results/summary.json', 'public/test-results/summary.json']) {
+      const outPath = path.resolve(process.cwd(), rel);
+      fs.mkdirSync(path.dirname(outPath), { recursive: true });
+      fs.writeFileSync(outPath, payload);
+    }
   }
 }
 
