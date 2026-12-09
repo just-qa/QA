@@ -918,7 +918,9 @@ img { display: block; max-width: 100%; }
   max-width: 720px;
 }
 .section-kicker {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 500;
@@ -926,6 +928,18 @@ img { display: block; max-width: 100%; }
   text-transform: uppercase;
   color: var(--blue);
   margin-bottom: 10px;
+}
+.section-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--blue-solid), var(--emerald));
+  transition: width 0.55s var(--ease-out);
+}
+main > section.in-view .section-kicker::before {
+  width: 18px;
 }
 .section-head h2,
 .about-intro h2,
@@ -2219,16 +2233,31 @@ body.qa-xray .card {
   color: var(--text);
 }
 
-/* Crisp 60fps GPU Reveal Animation */
+/* Crisp 60fps GPU Reveal & Gentle Scroll Re-Focus Animation */
 .js .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.58s var(--ease-out), transform 0.58s var(--ease-out);
+  transform: translateY(22px) scale(0.988);
+  transition: opacity 0.62s var(--ease-out), transform 0.62s var(--ease-out);
   will-change: opacity, transform;
 }
 .js .reveal.visible {
   opacity: 1;
   transform: none;
+}
+.js .reveal.re-focus {
+  animation: scroll-settle 0.5s var(--ease-out) both;
+}
+.js .card.re-focus::after {
+  animation: hairline-ping 0.65s var(--ease-out) both;
+}
+@keyframes scroll-settle {
+  0% { opacity: 0.86; transform: translateY(8px) scale(0.994); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes hairline-ping {
+  0% { opacity: 0; }
+  35% { opacity: 0.9; }
+  100% { opacity: 0; }
 }
 
 /* ========== RESPONSIVE ========== */
@@ -3063,7 +3092,18 @@ html.theme-transition *::after {
   height: 100%;
   border-radius: 99px;
   background: linear-gradient(90deg, var(--blue-solid), var(--emerald));
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.72s var(--ease-out);
 }
+#quality.in-view .qd-fill {
+  transform: scaleX(1);
+}
+#quality.in-view .qd-bars li:nth-child(2) .qd-fill { transition-delay: 70ms; }
+#quality.in-view .qd-bars li:nth-child(3) .qd-fill { transition-delay: 140ms; }
+#quality.in-view .qd-bars li:nth-child(4) .qd-fill { transition-delay: 210ms; }
+#quality.in-view .qd-bars li:nth-child(5) .qd-fill { transition-delay: 280ms; }
+#quality.in-view .qd-bars li:nth-child(6) .qd-fill { transition-delay: 350ms; }
 
 .gh-list { display: grid; gap: 10px; }
 .gh-item {

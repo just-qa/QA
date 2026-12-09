@@ -60,24 +60,69 @@ export function useScrollSpy(ids: readonly string[]) {
   return active;
 }
 
-/** Reveals every `.reveal` element on scroll, with a sweep for anything skipped by fast scrolling. */
+/**
+ * Smooth per-section scroll reveals with gentle re-focus emphasis on revisit
+ * (never hides already-visible content) and active-section `.in-view` tracking.
+ */
 export function useScrollReveal(key: string) {
   useEffect(() => {
+    const reduced = prefersReducedMotion();
     const reveals = [...document.querySelectorAll<HTMLElement>('.reveal')];
-    const observer = new IntersectionObserver(
-      (entries, obs) =>
+    const sections = [...document.querySelectorAll<HTMLElement>('main > section')];
+
+    if (reduced) {
+      reveals.forEach((el) => el.classList.add('visible'));
+      sections.forEach((s) => s.classList.add('in-view'));
+      return;
+    }
+
+    // Reset stagger cleanly per section so cards cascade in order
+    sections.forEach((section) => {
+      section.querySelectorAll<HTMLElement>('.reveal').forEach((el, idx) => {
+        el.style.transitionDelay = `${(idx % 4) * 65}ms`;
+      });
+    });
+
+    const timers = new WeakMap<Element, number>();
+    const revealObs = new IntersectionObserver(
+      (entries) =>
         entries.forEach((entry) => {
-          if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) {
-            entry.target.classList.add('visible');
-            obs.unobserve(entry.target);
+          const el = entry.target as HTMLElement;
+          if (entry.isIntersecting) {
+            if (!el.classList.contains('visible')) {
+              el.classList.add('visible');
+            } else if (el.dataset.left === '1') {
+              // Subtle re-emphasis when scrolling back into view (never drops to invisible)
+              delete el.dataset.left;
+              el.classList.remove('re-focus');
+              void el.offsetWidth;
+              el.classList.add('re-focus');
+              clearTimeout(timers.get(el));
+              timers.set(
+                el,
+                window.setTimeout(() => el.classList.remove('re-focus'), 560),
+              );
+            }
+          } else if (entry.boundingClientRect.bottom < 0) {
+            el.classList.add('visible');
+            el.dataset.left = '1';
+          } else if (el.classList.contains('visible')) {
+            el.dataset.left = '1';
           }
         }),
-      { threshold: 0.1 },
+      { threshold: 0.08 },
     );
-    reveals.forEach((el, i) => {
-      el.style.transitionDelay = `${(i % 3) * 55}ms`;
-      observer.observe(el);
-    });
+    reveals.forEach((el) => revealObs.observe(el));
+
+    // Track which sections are currently in view (for kicker dash + dashboard bar fills)
+    const sectionObs = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          entry.target.classList.toggle('in-view', entry.isIntersecting);
+        }),
+      { threshold: 0.12 },
+    );
+    sections.forEach((s) => sectionObs.observe(s));
 
     let queued = false;
     const sweep = () => {
@@ -88,14 +133,14 @@ export function useScrollReveal(key: string) {
         reveals.forEach((el) => {
           if (!el.classList.contains('visible') && el.getBoundingClientRect().bottom < 0) {
             el.classList.add('visible');
-            observer.unobserve(el);
           }
         });
       });
     };
     window.addEventListener('scroll', sweep, { passive: true });
     return () => {
-      observer.disconnect();
+      revealObs.disconnect();
+      sectionObs.disconnect();
       window.removeEventListener('scroll', sweep);
     };
   }, [key]);
