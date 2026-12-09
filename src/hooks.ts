@@ -146,56 +146,21 @@ export function useScrollReveal(key: string) {
   }, [key]);
 }
 
-/** Cursor-tracking spotlight + subtle 3D tilt on cards & metric tiles. */
+/** Cursor-tracking spotlight on cards (skipped on touch / reduced motion). */
 export function useCardSpotlight(key: string) {
   useEffect(() => {
     if (window.matchMedia('(pointer: coarse)').matches || prefersReducedMotion()) return;
-    const cleanups: (() => void)[] = [];
-
-    document.querySelectorAll<HTMLElement>('.card, .metric-tile').forEach((card) => {
-      const tilt = card.classList.contains('metric-tile') || card.classList.contains('strength');
-      const onMove = (e: PointerEvent) => {
+    const handlers: [HTMLElement, (e: PointerEvent) => void][] = [];
+    document.querySelectorAll<HTMLElement>('.card').forEach((card) => {
+      const fn = (e: PointerEvent) => {
         const r = card.getBoundingClientRect();
-        const x = e.clientX - r.left;
-        const y = e.clientY - r.top;
-        card.style.setProperty('--mx', `${x}px`);
-        card.style.setProperty('--my', `${y}px`);
-        if (tilt) {
-          const rx = ((y / r.height - 0.5) * -5.5).toFixed(2);
-          const ry = ((x / r.width - 0.5) * 5.5).toFixed(2);
-          card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
-        }
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
       };
-      const onLeave = () => {
-        if (tilt) card.style.transform = '';
-      };
-      card.addEventListener('pointermove', onMove);
-      if (tilt) card.addEventListener('pointerleave', onLeave);
-      cleanups.push(() => {
-        card.removeEventListener('pointermove', onMove);
-        if (tilt) card.removeEventListener('pointerleave', onLeave);
-      });
+      card.addEventListener('pointermove', fn);
+      handlers.push([card, fn]);
     });
-
-    document.querySelectorAll<HTMLElement>('.btn-primary, .nav-cta, .socials a').forEach((btn) => {
-      const onMove = (e: PointerEvent) => {
-        const r = btn.getBoundingClientRect();
-        const dx = ((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * 4.5;
-        const dy = ((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * 4.5;
-        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
-      };
-      const onLeave = () => {
-        btn.style.transform = '';
-      };
-      btn.addEventListener('pointermove', onMove);
-      btn.addEventListener('pointerleave', onLeave);
-      cleanups.push(() => {
-        btn.removeEventListener('pointermove', onMove);
-        btn.removeEventListener('pointerleave', onLeave);
-      });
-    });
-
-    return () => cleanups.forEach((fn) => fn());
+    return () => handlers.forEach(([el, fn]) => el.removeEventListener('pointermove', fn));
   }, [key]);
 }
 
