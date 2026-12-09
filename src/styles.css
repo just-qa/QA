@@ -2526,7 +2526,7 @@ html.theme-transition *::after {
   background: rgba(246, 248, 252, 0.78);
 }
 :root[data-theme="light"] .nav.scrolled {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.97);
   border-color: var(--border);
   box-shadow: 0 6px 24px -16px rgba(15, 23, 42, 0.16);
 }
@@ -2588,9 +2588,11 @@ html.theme-transition *::after {
   border-color: #059669;
 }
 :root[data-theme="light"] .hero-typer {
-  background: rgba(255, 255, 255, 0.9);
-  border-color: var(--border);
-  box-shadow: 0 2px 10px -6px rgba(15, 23, 42, 0.1);
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(37, 99, 235, 0.24);
+  box-shadow:
+    0 2px 10px -6px rgba(15, 23, 42, 0.1),
+    0 0 0 1px rgba(37, 99, 235, 0.06);
 }
 
 /* Light Portrait Gallery Card */
@@ -2910,44 +2912,55 @@ html.theme-transition *::after {
 }
 
 .hero-typer {
-  margin-top: 12px;
-  padding: 0 12px;
-  height: 34px;
+  margin-top: 14px;
+  padding: 0 14px;
+  height: 40px;
   width: 100%;
-  max-width: 390px;
-  border-radius: 8px;
-  background: rgba(19, 23, 32, 0.65);
-  border: 1px solid var(--border);
-  font-size: clamp(11.5px, 3vw, 13px);
-  line-height: 1;
+  max-width: 410px;
+  border-radius: 9px;
+  background: rgba(19, 23, 32, 0.82);
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  box-shadow: 0 6px 20px -12px rgba(37, 99, 235, 0.35);
+  font-size: clamp(12px, 3.1vw, 13.5px);
+  line-height: 1.5;
   color: var(--text-dim);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   flex-wrap: nowrap;
   white-space: nowrap;
   overflow: hidden;
 }
-.typer-prompt { color: var(--blue); font-weight: 600; flex-shrink: 0; }
+.typer-prompt {
+  color: var(--blue);
+  font-weight: 700;
+  flex-shrink: 0;
+  line-height: 1.5;
+}
 .typer-track {
   display: inline-flex;
   align-items: center;
   min-width: 0;
-  overflow: hidden;
+  height: 100%;
 }
 .typer-text {
   color: var(--text);
+  font-weight: 500;
+  line-height: 1.5;
+  padding-block: 2px;
   white-space: nowrap;
-  overflow: hidden;
+  overflow-x: hidden;
   text-overflow: ellipsis;
 }
 .typer-caret {
   display: inline-block;
   flex-shrink: 0;
-  margin-left: 2px;
+  margin-left: 3px;
   width: 7px;
-  height: 14px;
+  height: 15px;
+  border-radius: 1.5px;
   background: var(--emerald);
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.55);
   animation: blink-caret 1s steps(2, start) infinite;
 }
 @keyframes blink-caret {
@@ -3315,6 +3328,38 @@ html.theme-transition *::after {
   .nav-inner { gap: 10px; }
   .logo-text { min-width: 96px; }
   .nav-tools { gap: 6px; }
+  .contact-group {
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+  .contact-group .contact-item {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 10px 12px;
+    font-size: 13px;
+    gap: 8px;
+  }
+  .contact-group .contact-item span,
+  .contact-group .contact-url {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .contact-group .contact-url {
+    font-size: 12.5px;
+  }
+  .contact-group .copy-email-btn {
+    flex-shrink: 0;
+    padding: 0 12px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .back-to-top {
+    right: 12px;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    width: 38px;
+    height: 38px;
+  }
   .cf-row,
   .case-grid,
   .case-pager { grid-template-columns: minmax(0, 1fr); }
