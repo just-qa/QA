@@ -2001,11 +2001,130 @@ pre code { font-family: inherit; }
   color: var(--text-dim);
   background: var(--surface);
   border: 1px solid var(--border);
-  transition: color 0.18s, border-color 0.18s;
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.22s ease;
 }
-.socials a:hover {
-  color: var(--text);
+.socials a:hover,
+.socials a:focus-visible {
+  color: #ffffff;
+  transform: translateY(-3px) scale(1.06);
+}
+.socials a:active {
+  transform: translateY(0) scale(0.94);
+}
+#githubLink:hover,
+#githubLink:focus-visible,
+#githubLink:active {
+  background: #24292f;
+  border-color: #6e7681;
+  color: #ffffff;
+  box-shadow: 0 8px 20px -6px rgba(110, 118, 129, 0.55);
+}
+#linkedinLink:hover,
+#linkedinLink:focus-visible,
+#linkedinLink:active {
+  background: #0a66c2;
+  border-color: #0a66c2;
+  color: #ffffff;
+  box-shadow: 0 8px 20px -6px rgba(10, 102, 194, 0.65);
+}
+#facebookLink:hover,
+#facebookLink:focus-visible,
+#facebookLink:active {
+  background: #1877f2;
+  border-color: #1877f2;
+  color: #ffffff;
+  box-shadow: 0 8px 20px -6px rgba(24, 119, 242, 0.65);
+}
+#viberLink:hover,
+#viberLink:focus-visible,
+#viberLink:active {
+  background: #7360f2;
+  border-color: #7360f2;
+  color: #ffffff;
+  box-shadow: 0 8px 20px -6px rgba(115, 96, 242, 0.65);
+}
+#telegramLink:hover,
+#telegramLink:focus-visible,
+#telegramLink:active {
+  background: #26a5e4;
+  border-color: #26a5e4;
+  color: #ffffff;
+  box-shadow: 0 8px 20px -6px rgba(38, 165, 228, 0.65);
+}
+#emailLink:hover,
+#emailLink:focus-visible,
+#emailLink:active {
+  background: #ea4335;
+  border-color: #ea4335;
+  color: #ffffff;
+  box-shadow: 0 8px 20px -6px rgba(234, 67, 53, 0.65);
+}
+
+/* Tactile press & hover feedback across clickable buttons, links, tabs & chips */
+.btn,
+.nav-cta,
+.copy-btn,
+.filter-btn,
+.lp-tab,
+.hero-qa-pill,
+.contact-link {
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.22s ease;
+}
+.btn-primary:hover,
+.nav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -8px var(--blue-glow);
+}
+.btn-secondary:hover,
+.btn-ghost:hover,
+.copy-btn:hover,
+.contact-link:hover,
+.hero-qa-pill:hover {
+  transform: translateY(-2px);
   border-color: var(--blue);
+  box-shadow: 0 8px 18px -10px var(--blue-glow);
+}
+.filter-btn:hover,
+.lp-tab:hover {
+  transform: translateY(-1px);
+  border-color: var(--blue);
+}
+.btn:active,
+.nav-cta:active,
+.copy-btn:active,
+.filter-btn:active,
+.lp-tab:active,
+.hero-qa-pill:active,
+.contact-link:active {
+  transform: translateY(0) scale(0.97);
+}
+.chip {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+.chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--blue);
+  background: var(--blue-soft);
+  color: var(--text);
+}
+.case-link {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease, gap 0.18s ease;
+}
+.case-link:hover {
+  transform: translateX(3px);
+}
+.case-link:active {
+  transform: translateX(1px) scale(0.98);
 }
 
 /* Back-to-top & Toast (positioned cleanly above footer social icons) */
