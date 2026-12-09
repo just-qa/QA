@@ -49,7 +49,7 @@ export function Hero() {
               <Icon><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></Icon>
               Download Resume
             </a>
-            <a href={`mailto:${LINKS.email}`} className="btn btn-ghost">Contact Me</a>
+            <a href={LINKS.gmailCompose} className="btn btn-ghost" target="_blank" rel="noopener noreferrer">Contact Me</a>
           </div>
         </div>
 
@@ -222,10 +222,10 @@ export function Contact() {
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState<{ type: 'ok' | 'err'; text: string; mailto?: string } | null>(null);
 
-  const buildMailto = () => {
+  const buildGmailUrl = () => {
     const sub = encodeURIComponent(`[Portfolio · ${subject}] Message from ${name.trim() || 'Visitor'}`);
     const body = encodeURIComponent(`From: ${name.trim()} (${email.trim()})\n\n${message.trim()}`);
-    return `mailto:${LINKS.email}?subject=${sub}&body=${body}`;
+    return `${LINKS.gmailCompose}&su=${sub}&body=${body}`;
   };
 
   const onSubmit = async (e: React.FormEvent) => {
@@ -267,8 +267,8 @@ export function Contact() {
     } catch {
       setStatus({
         type: 'err',
-        text: 'Could not send right now — click below to send via your email app.',
-        mailto: buildMailto(),
+        text: 'Could not send right now — click below to send directly in Gmail.',
+        mailto: buildGmailUrl(),
       });
     } finally {
       setSending(false);
@@ -287,7 +287,7 @@ export function Contact() {
             </div>
             <div className="contact-list">
               <div className="contact-group">
-                <a href={`mailto:${LINKS.email}`} className="contact-item">
+                <a href={LINKS.gmailCompose} className="contact-item" target="_blank" rel="noopener noreferrer">
                   <Icon size={18}><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></Icon>
                   <span>{LINKS.email}</span>
                 </a>
@@ -332,7 +332,7 @@ export function Contact() {
                 {sending ? 'Sending...' : 'Send Message'}
               </button>
               {status?.mailto && (
-                <a href={status.mailto} className="btn btn-secondary">Open in Email App</a>
+                <a href={status.mailto} className="btn btn-secondary" target="_blank" rel="noopener noreferrer">Open in Gmail</a>
               )}
               {status && (
                 <p className={`cf-status mono ${status.type === 'ok' ? 'cf-ok' : 'cf-err'}`} role="status">
@@ -359,7 +359,7 @@ export function Footer() {
           <a href={LINKS.linkedin} id="linkedinLink" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" /></svg>
           </a>
-          <a href={`mailto:${LINKS.email}`} aria-label="Email Justin Cuenza">
+          <a href={LINKS.gmailCompose} aria-label="Email Justin Cuenza via Gmail" title="Email via Gmail" target="_blank" rel="noopener noreferrer">
             <Icon size={19}><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></Icon>
           </a>
         </div>

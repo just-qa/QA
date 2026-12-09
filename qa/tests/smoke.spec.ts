@@ -36,9 +36,10 @@ test.describe('Smoke @smoke', () => {
   });
 
   test('PF-SMK-005 contact details are correct', async ({ portfolio, page }) => {
-    await expect(portfolio.contactBtn).toHaveAttribute('href', `mailto:${PROFILE.email}`);
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${PROFILE.email}`;
+    await expect(portfolio.contactBtn).toHaveAttribute('href', gmailUrl);
     const contact = portfolio.section('contact');
-    await expect(contact.getByRole('link', { name: PROFILE.email })).toHaveAttribute('href', `mailto:${PROFILE.email}`);
+    await expect(contact.getByRole('link', { name: PROFILE.email })).toHaveAttribute('href', gmailUrl);
     await expect(contact.getByRole('link', { name: PROFILE.phone })).toHaveAttribute('href', PROFILE.phoneHref);
   });
 

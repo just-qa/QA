@@ -3,6 +3,7 @@ export const LINKS = {
   linkedin: 'https://www.linkedin.com/in/justin-cuenza-9609a92b2',
   resume: 'assets/Cuenza_Justin_Resume.pdf',
   email: 'cuenzajustin18@gmail.com',
+  gmailCompose: 'https://mail.google.com/mail/?view=cm&fs=1&to=cuenzajustin18@gmail.com',
   phone: '+63 938 441 0508',
   phoneHref: 'tel:+639384410508',
 };
