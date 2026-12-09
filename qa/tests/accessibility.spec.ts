@@ -51,4 +51,15 @@ test.describe('Accessibility & Quality @a11y @regression', () => {
       serious.map((v) => `${v.id} (${v.impact}): ${v.nodes.map((n) => n.target.join(' ')).join(', ')} — ${v.help}`),
     ).toEqual([]);
   });
+
+  test('PF-A11Y-007 case study detail page passes WCAG 2.1 A/AA', async ({ portfolio, page }) => {
+    test.slow();
+    await page.locator('a[href="/case/hris-regression"]').click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Automated HRIS Regression Suite' })).toBeVisible();
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+    const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+    expect(
+      serious.map((v) => `${v.id} (${v.impact}): ${v.nodes.map((n) => n.target.join(' ')).join(', ')} — ${v.help}`),
+    ).toEqual([]);
+  });
 });

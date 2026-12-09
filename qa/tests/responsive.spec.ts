@@ -61,4 +61,14 @@ test.describe('Responsive layout @regression', () => {
     const overlaps = !(b.x + b.width <= s.x || s.x + s.width <= b.x || b.y + b.height <= s.y || s.y + s.height <= b.y);
     expect(overlaps, 'back-to-top overlaps footer social icons').toBe(false);
   });
+
+  for (const [name, size] of Object.entries(VIEWPORTS)) {
+    test(`PF-RSP-007 case study page has no horizontal overflow at ${name} (${size.width}px)`, async ({ portfolio, page }) => {
+      await page.setViewportSize(size);
+      await page.locator('a[href="/case/hris-regression"]').click();
+      await expect(page.getByRole('heading', { level: 1, name: 'Automated HRIS Regression Suite' })).toBeVisible();
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow, 'case study horizontal overflow in px').toBeLessThanOrEqual(0);
+    });
+  }
 });
