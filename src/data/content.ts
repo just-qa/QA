@@ -1,5 +1,5 @@
 export const LINKS = {
-  github: 'https://github.com/CSF-ui',
+  github: 'https://github.com/just-qa',
   linkedin: 'https://www.linkedin.com/in/justin-cuenza-9609a92b2',
   resume: 'assets/Cuenza_Justin_Resume.pdf',
   email: 'cuenzajustin18@gmail.com',

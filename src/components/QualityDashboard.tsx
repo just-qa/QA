@@ -49,7 +49,7 @@ const FALLBACK_REPOS: Repo[] = [
     language: 'TypeScript',
     stargazers_count: 1,
     updated_at: new Date().toISOString(),
-    html_url: 'https://github.com/CSF-ui/QA',
+    html_url: 'https://github.com/just-qa/QA',
   },
 ];
 
@@ -89,7 +89,7 @@ export function QualityDashboard() {
     if (loading) return;
     setLoading(true);
     try {
-      const res = await fetch('https://api.github.com/users/CSF-ui/repos?sort=updated&per_page=4', {
+      const res = await fetch('https://api.github.com/users/just-qa/repos?sort=updated&per_page=4', {
         headers: { Accept: 'application/vnd.github+json' },
       });
       if (!res.ok) return;
@@ -163,7 +163,7 @@ export function QualityDashboard() {
           <article className="card qd-panel reveal">
             <div className="qd-head">
               <div>
-                <span className="mono qd-kicker">GITHUB.COM/CSF-UI</span>
+                <span className="mono qd-kicker">GITHUB.COM/JUST-QA</span>
                 <h3>Recent Repositories</h3>
               </div>
               <button
