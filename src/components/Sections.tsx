@@ -368,7 +368,7 @@ export function Footer() {
           <a href={LINKS.telegram} id="telegramLink" aria-label="Telegram" title="Telegram" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M11.94 0A12 12 0 1 0 24 12 12 12 0 0 0 11.94 0zm5.89 8.19-1.97 9.28c-.15.66-.54.82-1.09.51l-3-2.21-1.45 1.39c-.16.16-.3.3-.61.3l.22-3.05 5.56-5.02c.24-.21-.05-.33-.37-.12l-6.87 4.33-2.96-.92c-.64-.2-.66-.64.14-.95l11.57-4.46c.54-.19 1.01.13.83.92z" /></svg>
           </a>
-          <a href={LINKS.gmailCompose} aria-label="Email Justin Cuenza via Gmail" title="Email via Gmail" target="_blank" rel="noopener noreferrer">
+          <a href={LINKS.gmailCompose} id="emailLink" aria-label="Email Justin Cuenza via Gmail" title="Email via Gmail" target="_blank" rel="noopener noreferrer">
             <Icon size={19}><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></Icon>
           </a>
         </div>
