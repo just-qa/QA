@@ -214,11 +214,19 @@ export function Education() {
 
 export function Contact() {
   const [label, copy] = useCopy('Copy');
+  const [urlLabel, copyUrl] = useCopy('Copy Link');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [subject, setSubject] = useState('Interview / Hiring');
   const [message, setMessage] = useState('');
   const [sending, setSending] = useState(false);
-  const [status, setStatus] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
+  const [status, setStatus] = useState<{ type: 'ok' | 'err'; text: string; mailto?: string } | null>(null);
+
+  const buildMailto = () => {
+    const sub = encodeURIComponent(`[Portfolio · ${subject}] Message from ${name.trim() || 'Visitor'}`);
+    const body = encodeURIComponent(`From: ${name.trim()} (${email.trim()})\n\n${message.trim()}`);
+    return `mailto:${LINKS.email}?subject=${sub}&body=${body}`;
+  };
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -230,7 +238,7 @@ export function Contact() {
     setStatus(null);
     try {
       const { sendContactMessage } = await import('../lib/firebase');
-      await sendContactMessage({ name, email, message });
+      await sendContactMessage({ name, email, subject, message });
       setStatus({ type: 'ok', text: 'Message sent! Saved to Firestore — I will reply shortly.' });
       setName('');
       setEmail('');
@@ -239,7 +247,8 @@ export function Contact() {
     } catch {
       setStatus({
         type: 'err',
-        text: `Direct database write is currently unavailable. Please email ${LINKS.email} directly.`,
+        text: 'Cloud inbox unavailable right now — use the button to send via your email app.',
+        mailto: buildMailto(),
       });
     } finally {
       setSending(false);
@@ -268,6 +277,10 @@ export function Contact() {
                 <Icon size={18}><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" /></Icon>
                 <span>{LINKS.phone}</span>
               </a>
+              <div className="contact-group">
+                <span className="contact-item contact-url mono">justin-cuenza-qa.web.app</span>
+                <button type="button" className="copy-email-btn" id="copyUrlBtn" aria-label="Copy portfolio URL" onClick={() => copyUrl('https://justin-cuenza-qa.web.app', 'Portfolio URL copied to clipboard')}>{urlLabel}</button>
+              </div>
             </div>
           </div>
 
@@ -283,6 +296,14 @@ export function Contact() {
               </div>
             </div>
             <div className="field">
+              <label htmlFor="cfSubject">Inquiry Type</label>
+              <select id="cfSubject" value={subject} onChange={(e) => setSubject(e.target.value)}>
+                <option value="Interview / Hiring">Interview / Hiring Opportunity</option>
+                <option value="QA Automation Project">QA Automation / Testing Project</option>
+                <option value="General Inquiry">General Inquiry</option>
+              </select>
+            </div>
+            <div className="field">
               <label htmlFor="cfMsg">Message</label>
               <textarea id="cfMsg" rows={3} placeholder="Role details, interview availability, or project inquiry..." value={message} onChange={(e) => setMessage(e.target.value)} maxLength={2000} required />
             </div>
@@ -290,6 +311,9 @@ export function Contact() {
               <button type="submit" className="btn btn-primary" disabled={sending}>
                 {sending ? 'Sending...' : 'Send Message'}
               </button>
+              {status?.mailto && (
+                <a href={status.mailto} className="btn btn-secondary">Open in Email App</a>
+              )}
               {status && (
                 <p className={`cf-status mono ${status.type === 'ok' ? 'cf-ok' : 'cf-err'}`} role="status">
                   {status.text}

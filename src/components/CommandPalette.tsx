@@ -20,6 +20,7 @@ export function CommandPalette({ onReplay, onToggleXray }: { onReplay: () => voi
     { label: 'View Playwright Sample Script', tag: 'QA Action', keywords: 'code script playwright pom typescript login', run: () => emit('app:open-code1') },
     { label: 'Download Resume (PDF)', tag: 'Resume', keywords: 'resume cv pdf download ats', run: () => document.getElementById('resumeBtn')?.click() },
     { label: 'Copy Email Address (cuenzajustin18@gmail.com)', tag: 'Contact', keywords: 'email copy hire contact recruiter', run: () => document.getElementById('copyEmailBtn')?.click() },
+    { label: 'Copy Portfolio Link (justin-cuenza-qa.web.app)', tag: 'Share', keywords: 'share link url copy portfolio', run: () => document.getElementById('copyUrlBtn')?.click() },
     { label: 'Go to About & Strengths', tag: 'Section', nav: true, keywords: 'about bio summary', run: () => scrollToId('about') },
     { label: 'Go to Technical Skills', tag: 'Section', nav: true, keywords: 'skills stack tools', run: () => scrollToId('skills') },
     { label: 'Go to QA Showcase', tag: 'Section', nav: true, keywords: 'projects showcase case studies', run: () => scrollToId('projects') },

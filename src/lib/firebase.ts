@@ -11,17 +11,22 @@ const firebaseConfig = {
   appId: '1:342796549150:web:53077a2932df2bdfd5420f',
 };
 
-export type ContactMessage = { name: string; email: string; message: string };
+export type ContactMessage = { name: string; email: string; subject: string; message: string };
 
-/** Lazy-loaded so the Firebase SDK never weighs down the initial page. */
-export async function sendContactMessage({ name, email, message }: ContactMessage) {
+/** Lazy-loaded with a 6s timeout so the form never hangs if Firestore is offline or disabled. */
+export async function sendContactMessage({ name, email, subject, message }: ContactMessage) {
   const app = getApps()[0] ?? initializeApp(firebaseConfig);
   const db = getFirestore(app);
-  await addDoc(collection(db, 'messages'), {
+  const write = addDoc(collection(db, 'messages'), {
     name: name.trim().slice(0, 80),
     email: email.trim().slice(0, 120),
+    subject: subject.trim().slice(0, 80),
     message: message.trim().slice(0, 2000),
     createdAt: serverTimestamp(),
     source: 'portfolio',
   });
+  const timeout = new Promise<never>((_, reject) =>
+    window.setTimeout(() => reject(new Error('Request timed out')), 6000),
+  );
+  await Promise.race([write, timeout]);
 }
