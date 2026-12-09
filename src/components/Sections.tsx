@@ -237,17 +237,37 @@ export function Contact() {
     setSending(true);
     setStatus(null);
     try {
-      const { sendContactMessage } = await import('../lib/firebase');
-      await sendContactMessage({ name, email, subject, message });
-      setStatus({ type: 'ok', text: 'Message sent! Saved to Firestore — I will reply shortly.' });
+      const emailReq = fetch(`https://formsubmit.co/ajax/${LINKS.email}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          _replyto: email.trim(),
+          _subject: `[Portfolio · ${subject}] Message from ${name.trim()}`,
+          inquiry_type: subject,
+          message: message.trim(),
+          _template: 'table',
+        }),
+      }).then(async (res) => {
+        if (!res.ok) throw new Error('Email service error');
+        return res.json();
+      });
+
+      const dbReq = import('../lib/firebase')
+        .then(({ sendContactMessage }) => sendContactMessage({ name, email, subject, message }))
+        .catch(() => undefined);
+
+      await Promise.all([emailReq, dbReq]);
+      setStatus({ type: 'ok', text: 'Message sent! I will get back to you shortly.' });
       setName('');
       setEmail('');
       setMessage('');
-      showToast('Message delivered');
+      showToast('Message sent');
     } catch {
       setStatus({
         type: 'err',
-        text: 'Cloud inbox unavailable right now — use the button to send via your email app.',
+        text: 'Could not send right now — click below to send via your email app.',
         mailto: buildMailto(),
       });
     } finally {
