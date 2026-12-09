@@ -1,4 +1,26 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+
+type TestSummary = {
+  total: number;
+  passed: number;
+  failed: number;
+  skipped: number;
+  passRate: number;
+  durationMs: number;
+  status: string;
+  lastRun: string;
+};
+
+const FALLBACK_SUMMARY: TestSummary = {
+  total: 56,
+  passed: 54,
+  failed: 0,
+  skipped: 2,
+  passRate: 100,
+  durationMs: 0,
+  status: 'passed',
+  lastRun: '',
+};
 
 type Repo = {
   id: number;
@@ -40,9 +62,28 @@ function timeAgo(iso: string) {
 }
 
 export function QualityDashboard() {
+  const [summary, setSummary] = useState<TestSummary>(FALLBACK_SUMMARY);
+  const [summaryLive, setSummaryLive] = useState(false);
   const [repos, setRepos] = useState<Repo[]>(FALLBACK_REPOS);
   const [source, setSource] = useState<'live' | 'cached'>('cached');
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetch('./test-results/summary.json', { cache: 'no-cache' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: Partial<TestSummary> | null) => {
+        if (!active || !data || typeof data.total !== 'number') return;
+        setSummary({ ...FALLBACK_SUMMARY, ...data });
+        setSummaryLive(true);
+      })
+      .catch(() => undefined);
+    return () => { active = false; };
+  }, []);
+
+  const lastRunLabel = summary.lastRun
+    ? new Date(summary.lastRun).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+    : 'local baseline';
 
   const syncGitHub = async () => {
     if (loading) return;
@@ -81,23 +122,27 @@ export function QualityDashboard() {
                 <span className="mono qd-kicker">PLAYWRIGHT + AXE-CORE</span>
                 <h3>Portfolio Automation Matrix</h3>
               </div>
-              <span className="qd-status mono">PASSING</span>
+              <span className="qd-status mono">{summary.failed === 0 ? 'PASSING' : `${summary.failed} FAILED`}</span>
             </div>
 
             <div className="qd-kpis">
               <div className="qd-kpi">
-                <span className="qd-kpi-val mono">51</span>
+                <span className="qd-kpi-val mono">{summary.total}</span>
                 <span className="qd-kpi-lbl">Total Specs</span>
               </div>
               <div className="qd-kpi">
-                <span className="qd-kpi-val mono">6</span>
-                <span className="qd-kpi-lbl">CI Profiles</span>
+                <span className="qd-kpi-val mono">{summary.passRate}%</span>
+                <span className="qd-kpi-lbl">Pass Rate</span>
               </div>
               <div className="qd-kpi">
-                <span className="qd-kpi-val mono">0</span>
-                <span className="qd-kpi-lbl">A11y Criticals</span>
+                <span className="qd-kpi-val mono">{summary.failed}</span>
+                <span className="qd-kpi-lbl">Failures</span>
               </div>
             </div>
+
+            <p className="gh-time mono">
+              {summaryLive ? 'Live from test-results/summary.json' : 'Fallback metrics'} · {summary.passed} passed · {summary.skipped} skipped · last run {lastRunLabel}
+            </p>
 
             <ul className="qd-bars" aria-label="Test coverage by category">
               {SUITE_BREAKDOWN.map((item) => (

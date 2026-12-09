@@ -53,16 +53,24 @@ export function Terminal() {
 
     if (name === 'run' && args[0] === 'tests') {
       setBusy(true);
-      push(cmd, [{ text: '$ npx playwright test  (replay of last verified run)', tone: 'dim' }]);
-      let total = 0;
+      push(cmd, [{ text: '$ npx playwright test  (reading test-results/summary.json)', tone: 'dim' }]);
+      let live: { total?: number; passed?: number; failed?: number; skipped?: number; passRate?: number; lastRun?: string } | null = null;
+      try {
+        const res = await fetch('./test-results/summary.json', { cache: 'no-cache' });
+        if (res.ok) live = await res.json();
+      } catch { /* fallback below */ }
       for (const [area, n] of COVERAGE) {
-        await sleep(260);
-        total += n;
+        await sleep(220);
         append({ text: `  ✓ ${area.padEnd(14, ' ')} ${String(n).padStart(2, ' ')} tests passed`, tone: 'ok' });
       }
-      await sleep(260);
-      append({ text: `  ${total} tests · 48 passed · 2 skipped (visual baseline + touch-only)`, tone: 'accent' });
-      append({ text: '  Verified in Google Chrome. CI runs the full 6-profile matrix.', tone: 'dim' });
+      await sleep(220);
+      const total = live?.total ?? 56;
+      const passed = live?.passed ?? 54;
+      const failed = live?.failed ?? 0;
+      const skipped = live?.skipped ?? 2;
+      const rate = live?.passRate ?? 100;
+      append({ text: `  ${total} tests · ${passed} passed · ${failed} failed · ${skipped} skipped (${rate}%)`, tone: failed === 0 ? 'accent' : 'err' });
+      append({ text: live?.lastRun ? `  Last run: ${live.lastRun}` : '  Fallback snapshot — run Playwright to refresh summary.json.', tone: 'dim' });
       setBusy(false);
       return;
     }
