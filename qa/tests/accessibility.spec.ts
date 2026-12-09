@@ -8,7 +8,7 @@ test.describe('Accessibility & Quality @a11y @regression', () => {
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
     expect(
-      serious.map((v) => `${v.id} (${v.impact}): ${v.nodes.length} node(s) — ${v.help}`),
+      serious.map((v) => `${v.id} (${v.impact}): ${v.nodes.map((n) => n.target.join(' ')).join(', ')} — ${v.help}`),
     ).toEqual([]);
   });
 
@@ -38,5 +38,17 @@ test.describe('Accessibility & Quality @a11y @regression', () => {
   test('PF-A11Y-005 expandable controls expose aria-expanded state', async ({ portfolio }) => {
     await expect(portfolio.sampleScriptToggle).toHaveAttribute('aria-expanded', /^(true|false)$/);
     await expect(portfolio.navToggle).toHaveAttribute('aria-controls', 'navLinks');
+  });
+
+  test('PF-A11Y-006 light mode passes WCAG 2.1 A/AA with zero serious/critical axe violations', async ({ portfolio, page }) => {
+    test.slow();
+    await page.locator('#themeToggle').click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await page.addStyleTag({ content: '.reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}' });
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+    const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+    expect(
+      serious.map((v) => `${v.id} (${v.impact}): ${v.nodes.map((n) => n.target.join(' ')).join(', ')} — ${v.help}`),
+    ).toEqual([]);
   });
 });

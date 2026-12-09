@@ -37,6 +37,8 @@ export default function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem('jc_theme', theme);
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (meta) meta.content = theme === 'light' ? '#f6f8fc' : '#0b0d11';
   }, [theme]);
 
   useEffect(() => {
@@ -60,7 +62,16 @@ export default function App() {
   }, []);
 
   const toggleXray = useCallback(() => setXray((v) => !v), []);
-  const toggleTheme = useCallback(() => setTheme((t) => (t === 'dark' ? 'light' : 'dark')), []);
+  const toggleTheme = useCallback(() => {
+    const root = document.documentElement;
+    root.classList.add('theme-transition');
+    window.setTimeout(() => root.classList.remove('theme-transition'), 380);
+    setTheme((t) => {
+      const next = t === 'dark' ? 'light' : 'dark';
+      showToast(next === 'light' ? 'Light mode enabled' : 'Dark mode enabled');
+      return next;
+    });
+  }, []);
   const cycleAccent = useCallback(() => {
     setAccent((a) => {
       const next = ACCENTS[(ACCENTS.indexOf(a) + 1) % ACCENTS.length];
