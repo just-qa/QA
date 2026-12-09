@@ -2,9 +2,9 @@
 
 [![Deploy to GitHub Pages](https://github.com/CSF-ui/QA/actions/workflows/deploy.yml/badge.svg)](https://github.com/CSF-ui/QA/actions/workflows/deploy.yml)
 
-Dark-mode-first **Software QA Engineer portfolio** paired with its own **Playwright + TypeScript Page Object Model (POM) automation framework**, WCAG 2.1 accessibility checks (`axe-core`), interactive QA tooling, and a QA-gated GitHub Actions → GitHub Pages deployment pipeline.
+Dark-mode-first **React + Vite + TypeScript Software QA Engineer portfolio** paired with its own **Playwright + TypeScript Page Object Model (POM) automation framework**, WCAG 2.1 accessibility checks (`axe-core`), interactive QA tooling, and a QA-gated GitHub Actions → GitHub Pages deployment pipeline.
 
-- **Live Portfolio (Firebase Hosting):** https://qa-portfolio-6c4a4.web.app
+- **Live Portfolio (Firebase Hosting):** https://justin-cuenza-qa.web.app
 - **Live Portfolio (GitHub Pages):** https://csf-ui.github.io/QA/
 - **Function & Interview Guide:** [docs/PORTFOLIO_AND_CODE_GUIDE.md](docs/PORTFOLIO_AND_CODE_GUIDE.md)
 - **QA Documentation:** [Test Plan](docs/TEST_PLAN.md) · [Manual Test Cases & Release Checklist](docs/TEST_CASES.md) · [Bug Report Template](docs/BUG_REPORT_TEMPLATE.md)
@@ -18,7 +18,13 @@ Dark-mode-first **Software QA Engineer portfolio** paired with its own **Playwri
 
 ```
 Portfolio/
-├── index.html · styles.css · script.js     # The website (edit LINKS in script.js)
+├── index.html · vite.config.ts              # Vite entry + build config
+├── src/
+│   ├── main.tsx · App.tsx · hooks.ts        # React app shell & shared hooks
+│   ├── components/                          # Nav, Hero, Sections, Showcase, Palette, Overlays
+│   ├── data/content.ts · snippets.ts        # Typed content (edit LINKS & copy here)
+│   └── styles.css                           # Design system
+├── public/assets/                           # Portrait + resume PDF
 ├── playwright.config.ts                     # Browsers, devices, reporters, auto-start server
 ├── qa/
 │   ├── fixtures/

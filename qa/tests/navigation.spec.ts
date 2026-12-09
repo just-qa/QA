@@ -66,4 +66,20 @@ test.describe('Navigation @regression', () => {
     await page.locator('#xrayClose').click();
     await expect(hud).toBeHidden();
   });
+
+  test('PF-NAV-008 clicking navbar logo replays QA loader in-place without reloading the page', async ({ portfolio, page }) => {
+    await page.evaluate(() => {
+      (window as unknown as { __spaToken: string }).__spaToken = 'no-reload';
+      window.scrollTo({ top: 900, behavior: 'instant' });
+    });
+
+    await portfolio.logo.click();
+    await expect(portfolio.preloader).toBeVisible();
+    await expect(portfolio.preloader).toBeHidden({ timeout: 5000 });
+
+    const token = await page.evaluate(() => (window as unknown as { __spaToken?: string }).__spaToken);
+    expect(token, 'page must not trigger a full reload').toBe('no-reload');
+    const scrollY = await page.evaluate(() => window.scrollY);
+    expect(scrollY).toBe(0);
+  });
 });

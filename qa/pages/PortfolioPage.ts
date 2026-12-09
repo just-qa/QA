@@ -4,8 +4,10 @@ import { expect, type Locator, type Page } from '@playwright/test';
 export class PortfolioPage {
   readonly page: Page;
 
-  // Navigation
+  // Navigation & Boot
+  readonly preloader: Locator;
   readonly nav: Locator;
+  readonly logo: Locator;
   readonly navToggle: Locator;
   readonly navLinks: Locator;
 
@@ -25,7 +27,9 @@ export class PortfolioPage {
 
   constructor(page: Page) {
     this.page = page;
+    this.preloader = page.locator('#preloader');
     this.nav = page.locator('#nav');
+    this.logo = page.locator('#brandLogo');
     this.navToggle = page.locator('#navToggle');
     this.navLinks = page.locator('#navLinks');
 
@@ -44,7 +48,7 @@ export class PortfolioPage {
 
   async goto() {
     await this.page.goto('/');
-    await expect(this.page.locator('#preloader')).toBeHidden({ timeout: 5000 });
+    await expect(this.preloader).toBeHidden({ timeout: 5000 });
     await expect(this.heroHeading).toBeVisible();
   }
 

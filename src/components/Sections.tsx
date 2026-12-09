@@ -1,0 +1,261 @@
+import { EDUCATION, EXPERIENCE, LINKS, METRICS, PIPELINE, SKILL_GROUPS, STRENGTHS } from '../data/content';
+import { emit, pulseRouteLoader, showToast, useCopy } from '../hooks';
+
+const Icon = ({ children, size = 16 }: { children: React.ReactNode; size?: number }) => (
+  <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
+);
+
+export function Hero() {
+  return (
+    <section className="hero" id="home">
+      <div className="container hero-inner">
+        <div className="hero-copy">
+          <div className="hero-status-bar reveal">
+            <span className="hero-pill">
+              <span className="status-indicator" aria-hidden="true" />
+              <span>Available for QA &amp; Automation Roles</span>
+            </span>
+            <button type="button" className="hero-qa-pill mono" id="heroQaJump" aria-label="Run live portfolio QA check" onClick={() => { pulseRouteLoader(); emit('app:run-live-check'); }}>
+              <span className="hero-qa-check" aria-hidden="true">✓</span>
+              <span>QA Gate: Passing</span>
+            </button>
+          </div>
+          <p className="hero-title reveal">Quality Assurance Associate <span className="sep" aria-hidden="true">/</span> Computer Engineer</p>
+          <h1 className="reveal">Justin Cuenza</h1>
+          <p className="hero-tagline reveal">Safeguarding web, mobile, HRIS, and payroll releases through manual precision, Playwright + TypeScript automation, API &amp; MySQL validation, and CI/CD workflow tooling.</p>
+
+          <div className="hero-facts reveal">
+            <div className="fact"><span className="fact-label">Education</span><span className="badge">BS Computer Engineering — Cum Laude (GPA 1.4)</span></div>
+            <div className="fact"><span className="fact-label">Current Role</span><span className="fact-value">QA Associate, Northeast Business Solutions</span></div>
+            <div className="fact">
+              <span className="fact-label">Location</span>
+              <span className="hero-location">
+                <Icon size={14}><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></Icon>
+                Norzagaray, Bulacan, Philippines
+              </span>
+            </div>
+          </div>
+
+          <div className="hero-actions reveal">
+            <a href="#projects" className="btn btn-primary" onClick={pulseRouteLoader}>
+              <span>View QA Showcase</span>
+              <Icon size={15}><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></Icon>
+            </a>
+            <a href={LINKS.resume} className="btn btn-secondary" id="resumeBtn" download="Cuenza_Justin_Resume.pdf">
+              <Icon><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></Icon>
+              Download Resume
+            </a>
+            <a href={`mailto:${LINKS.email}`} className="btn btn-ghost">Contact Me</a>
+          </div>
+        </div>
+
+        <aside className="hero-portrait reveal" aria-label="Profile portrait">
+          <div className="portrait-card" id="portraitCard"
+            onPointerMove={(e) => {
+              if (window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+              const el = e.currentTarget;
+              const r = el.getBoundingClientRect();
+              const x = (e.clientX - r.left) / r.width - 0.5;
+              const y = (e.clientY - r.top) / r.height - 0.5;
+              el.style.transform = `rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg)`;
+            }}
+            onPointerLeave={(e) => { e.currentTarget.style.transform = ''; }}
+          >
+            <span className="corner tl" aria-hidden="true" /><span className="corner tr" aria-hidden="true" />
+            <span className="corner bl" aria-hidden="true" /><span className="corner br" aria-hidden="true" />
+            <div className="portrait-frame">
+              <img src="assets/justin-cuenza.jpg" alt="Portrait of Justin Cuenza, Quality Assurance Associate" width={440} height={510} />
+            </div>
+            <div className="portrait-meta">
+              <div className="portrait-status">
+                <span className="status-indicator" aria-hidden="true" />
+                <span>Open to QA &amp; Automation roles</span>
+              </div>
+              <p className="portrait-focus mono">Manual QA · Playwright · API · MySQL</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div className="container">
+        <div className="hero-metrics reveal" aria-label="QA engineering highlights">
+          {METRICS.map((m) => (
+            <div className="metric-tile" key={m.label}>
+              <span className="metric-value mono">{m.value}</span>
+              <span className="metric-label">{m.label}</span>
+              <span className="metric-sub">{m.sub}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function About() {
+  return (
+    <section className="section section-bordered" id="about">
+      <div className="container">
+        <div className="about-layout">
+          <div className="about-intro reveal">
+            <span className="section-kicker">About</span>
+            <h2>Testing from the UI down to the database row.</h2>
+            <p className="lead">Detail-oriented Computer Engineer specializing in Software Quality Assurance (Manual &amp; Automation) in Agile environments, backed by enterprise IT Helpdesk experience.</p>
+            <p className="body-copy">My background in enterprise technical support trained me to isolate environment issues quickly and communicate clearly with developers and stakeholders—whether validating payroll cutoffs, automating repetitive regression paths, or checking MySQL tables after an API call.</p>
+          </div>
+          <div className="strengths-list">
+            {STRENGTHS.map((s) => (
+              <article className="card strength reveal" key={s.num}>
+                <div className="strength-head"><span className="strength-num mono">{s.num}</span><h3>{s.title}</h3></div>
+                <p>{s.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Skills() {
+  return (
+    <section className="section section-alt" id="skills">
+      <div className="container">
+        <div className="section-head reveal">
+          <span className="section-kicker">Technical Skills &amp; Standardized Stack</span>
+          <h2>Frameworks, Tooling &amp; Quality Pipeline</h2>
+          <p className="lead">Industry-standard QA frameworks, automation libraries, CI/CD pipelines, and backend verification tools I use across every release cycle.</p>
+        </div>
+        <div className="skills-grid">
+          {SKILL_GROUPS.map((g) => (
+            <div className="card skill-group reveal" key={g.title}>
+              <div className="skill-group-head"><h3>{g.title}</h3><span className="skill-count mono">{g.items.length}</span></div>
+              <ul className={g.accent ? 'pills pills-accent' : 'pills'}>
+                {g.items.map((i) => <li key={i}>{i}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div className="card qa-pipeline reveal" aria-label="Standardized QA release pipeline">
+          <div className="qa-pipeline-head">
+            <span className="qa-proof-badge mono">STANDARDIZED QA ARCHITECTURE</span>
+            <p>How every release moves from specification to production sign-off</p>
+          </div>
+          <ol className="pipeline-steps">
+            {PIPELINE.map((p) => (
+              <li key={p.layer}>
+                <span className="pipeline-num mono">{p.layer}</span>
+                <strong>{p.title}</strong>
+                <span>{p.text}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Experience() {
+  return (
+    <section className="section section-alt" id="experience">
+      <div className="container">
+        <div className="section-head reveal"><span className="section-kicker">Experience</span><h2>Work History</h2></div>
+        <ol className="timeline">
+          {EXPERIENCE.map((e) => (
+            <li className="timeline-item reveal" key={e.role}>
+              <span className={`timeline-dot${e.current ? ' active' : ''}`} aria-hidden="true" />
+              <div className="card exp-card">
+                <div className="tl-head">
+                  <div>
+                    {e.current ? (
+                      <div className="role-row"><h3>{e.role}</h3><span className="current-pill">Current</span></div>
+                    ) : (
+                      <h3>{e.role}</h3>
+                    )}
+                    <p className="company">{e.company}</p>
+                  </div>
+                  <span className="date mono">{e.date}</span>
+                </div>
+                <ul className="bullets">{e.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+export function Education() {
+  return (
+    <section className="section section-bordered" id="education">
+      <div className="container">
+        <div className="section-head reveal"><span className="section-kicker">Education</span><h2>Academic Background</h2></div>
+        <div className="grid grid-2">
+          {EDUCATION.map((e) => (
+            <article className="card edu reveal" key={e.title}>
+              <span className="date mono">{e.date}</span>
+              <h3>{e.title}</h3>
+              <p className="company">{e.school}</p>
+              {e.honor && <p className="edu-honor">{e.honor}</p>}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Contact() {
+  const [label, copy] = useCopy('Copy');
+  return (
+    <section className="section section-alt" id="contact">
+      <div className="container">
+        <div className="contact card reveal">
+          <div className="contact-copy">
+            <span className="section-kicker">Contact</span>
+            <h2>Open to QA &amp; Test Automation opportunities.</h2>
+            <p className="lead">Looking for a QA Engineer who bridges manual precision, Playwright automation, and backend SQL checks? Reach out directly.</p>
+          </div>
+          <div className="contact-list">
+            <div className="contact-group">
+              <a href={`mailto:${LINKS.email}`} className="contact-item">
+                <Icon size={18}><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></Icon>
+                <span>{LINKS.email}</span>
+              </a>
+              <button type="button" className="copy-email-btn" id="copyEmailBtn" aria-label="Copy email address" onClick={() => copy(LINKS.email, 'Email copied to clipboard')}>{label}</button>
+            </div>
+            <a href={LINKS.phoneHref} className="contact-item">
+              <Icon size={18}><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" /></Icon>
+              <span>{LINKS.phone}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="footer">
+      <div className="container footer-inner">
+        <p>© <span id="year">{new Date().getFullYear()}</span> Justin Cuenza · Norzagaray, Bulacan, Philippines</p>
+        <div className="socials">
+          <a href={LINKS.github} id="githubLink" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" /></svg>
+          </a>
+          <a href={LINKS.linkedin} id="linkedinLink" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" /></svg>
+          </a>
+          <a href={`mailto:${LINKS.email}`} aria-label="Email Justin Cuenza">
+            <Icon size={19}><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></Icon>
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export { showToast };

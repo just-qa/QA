@@ -44,14 +44,16 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Stage site files only
-        run: |
-          mkdir _site
-          cp index.html styles.css script.js _site/
-          [ -d assets ] && cp -r assets _site/ || true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Build React app (Vite)
+        run: npx vite build --base=/QA/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: dist
       - id: deployment
         uses: actions/deploy-pages@v4

@@ -20,12 +20,16 @@ export const SECTIONS = [
 
 export const SKILL_GROUPS: Record<string, string[]> = {
   'QA & Testing': [
-    'Manual Testing', 'Test Automation', 'Smoke & Regression Testing', 'UI/UX Testing',
-    'API Testing', 'Test Case Design', 'Defect Tracking', 'Agile',
+    'Manual & Exploratory Testing', 'Test Automation', 'Smoke & Regression Testing', 'UI/UX & Cross-Browser Testing',
+    'REST API Testing', 'Test Plan & Case Design', 'Defect Lifecycle Tracking', 'Agile / Scrum QA',
   ],
-  'Automation & CI/CD': ['Playwright', 'Jenkins (CI/CD)', 'Windows Batch Scripting (.bat)', 'AI-Assisted Debugging'],
-  'API & Databases': ['Postman', 'Swagger', 'MySQL'],
-  'Dev & Tools': ['JavaScript', 'Java', 'CSS', 'Git', 'Sourcetree', 'Firebase', 'VS Code', 'Trello', 'Excel'],
+  'Automation & CI/CD': [
+    'Playwright (POM)', 'TypeScript', 'axe-core (WCAG 2.1)', 'GitHub Actions (CI/CD)', 'Jenkins (CI/CD)', 'Windows Batch (.bat)',
+  ],
+  'API & Databases': ['Postman', 'Swagger / OpenAPI', 'MySQL', 'SQL Data Integrity Checks'],
+  'Dev & Tools': [
+    'JavaScript (ES6+)', 'Java', 'HTML5 / CSS3', 'Git & GitHub', 'Sourcetree', 'Firebase Hosting', 'VS Code', 'Trello', 'Microsoft Excel',
+  ],
 };
 
 export const PROJECT_TITLES = [
