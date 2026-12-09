@@ -29,6 +29,11 @@ export function Nav({ xray, onToggleXray, onReplay, theme, onToggleTheme, accent
     };
     document.addEventListener('keydown', onKey);
     document.addEventListener('click', onOutside);
+    if (open && window.matchMedia('(max-width: 760px)').matches) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
     const onPulse = () => {
       clearTimeout(pulseTimer.current);
       setPulse(false);
@@ -39,6 +44,7 @@ export function Nav({ xray, onToggleXray, onReplay, theme, onToggleTheme, accent
     };
     window.addEventListener('app:route-pulse', onPulse);
     return () => {
+      document.body.style.overflow = '';
       document.removeEventListener('keydown', onKey);
       document.removeEventListener('click', onOutside);
       window.removeEventListener('app:route-pulse', onPulse);
@@ -46,12 +52,13 @@ export function Nav({ xray, onToggleXray, onReplay, theme, onToggleTheme, accent
   }, [open]);
 
   const onLink = () => {
+    document.body.style.overflow = '';
     setOpen(false);
     pulseRouteLoader();
   };
 
   return (
-    <header className={`nav${scrolled ? ' scrolled' : ''}${showBrand ? ' show-brand' : ''}`} id="nav">
+    <header className={`nav${scrolled ? ' scrolled' : ''}${showBrand ? ' show-brand' : ''}${open ? ' menu-open' : ''}`} id="nav">
       <div className="container nav-inner">
         <a
           href="#home"
@@ -88,6 +95,7 @@ export function Nav({ xray, onToggleXray, onReplay, theme, onToggleTheme, accent
           <span /><span /><span />
         </button>
 
+        {open && <div className="nav-backdrop" aria-hidden="true" onClick={() => setOpen(false)} />}
         <nav className={`nav-links${open ? ' open' : ''}`} id="navLinks" aria-label="Primary">
           {NAV_LINKS.map((l) => (
             <a key={l.id} href={`#${l.id}`} className={active === l.id ? 'active' : undefined} onClick={onLink}>{l.label}</a>
