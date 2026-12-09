@@ -1993,76 +1993,143 @@ pre code { font-family: inherit; }
   gap: 8px;
 }
 .socials a {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius-sm);
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
   color: var(--text-dim);
   background: var(--surface);
   border: 1px solid var(--border);
   transition:
-    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
     color 0.2s ease,
     background-color 0.2s ease,
     border-color 0.2s ease,
-    box-shadow 0.22s ease;
+    box-shadow 0.24s ease;
 }
+.socials a svg {
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* Floating brand label on hover/focus */
+.socials a::after {
+  content: attr(title);
+  position: absolute;
+  bottom: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#emailLink::after {
+  left: auto;
+  right: 0;
+  transform: translateY(4px);
+}
+.socials a:hover::after,
+.socials a:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+#emailLink:hover::after,
+#emailLink:focus-visible::after {
+  transform: translateY(0);
+}
+
+/* Subtle brand color identity at rest so logos never look flat gray */
+#githubLink { color: #e6edf3; }
+[data-theme="light"] #githubLink { color: #181717; }
+#linkedinLink { color: #4da3ff; }
+[data-theme="light"] #linkedinLink { color: #0a66c2; }
+#facebookLink { color: #4f95ff; }
+[data-theme="light"] #facebookLink { color: #1877f2; }
+#viberLink { color: #9c8dff; }
+[data-theme="light"] #viberLink { color: #7360f2; }
+#telegramLink { color: #4cc2f5; }
+[data-theme="light"] #telegramLink { color: #26a5e4; }
+#emailLink { color: #f87171; }
+[data-theme="light"] #emailLink { color: #ea4335; }
+
 .socials a:hover,
 .socials a:focus-visible {
-  color: #ffffff;
-  transform: translateY(-3px) scale(1.06);
+  transform: translateY(-4px) scale(1.1);
+}
+.socials a:hover svg,
+.socials a:focus-visible svg {
+  transform: scale(1.08);
 }
 .socials a:active {
-  transform: translateY(0) scale(0.94);
+  transform: translateY(-1px) scale(0.94);
 }
+
+/* Crisp inverted GitHub pop in Dark Mode (white badge + black octocat) and classic dark in Light Mode */
 #githubLink:hover,
 #githubLink:focus-visible,
 #githubLink:active {
-  background: #24292f;
-  border-color: #6e7681;
+  background: #f0f6fc;
+  border-color: #ffffff;
+  color: #0d1117;
+  box-shadow: 0 10px 24px -6px rgba(240, 246, 252, 0.55);
+}
+[data-theme="light"] #githubLink:hover,
+[data-theme="light"] #githubLink:focus-visible,
+[data-theme="light"] #githubLink:active {
+  background: #181717;
+  border-color: #181717;
   color: #ffffff;
-  box-shadow: 0 8px 20px -6px rgba(110, 118, 129, 0.55);
+  box-shadow: 0 10px 24px -6px rgba(24, 23, 23, 0.5);
 }
 #linkedinLink:hover,
 #linkedinLink:focus-visible,
 #linkedinLink:active {
   background: #0a66c2;
-  border-color: #0a66c2;
+  border-color: #3897f0;
   color: #ffffff;
-  box-shadow: 0 8px 20px -6px rgba(10, 102, 194, 0.65);
+  box-shadow: 0 10px 24px -5px rgba(10, 102, 194, 0.78);
 }
 #facebookLink:hover,
 #facebookLink:focus-visible,
 #facebookLink:active {
   background: #1877f2;
-  border-color: #1877f2;
+  border-color: #4b9bff;
   color: #ffffff;
-  box-shadow: 0 8px 20px -6px rgba(24, 119, 242, 0.65);
+  box-shadow: 0 10px 24px -5px rgba(24, 119, 242, 0.78);
 }
 #viberLink:hover,
 #viberLink:focus-visible,
 #viberLink:active {
   background: #7360f2;
-  border-color: #7360f2;
+  border-color: #9e8fff;
   color: #ffffff;
-  box-shadow: 0 8px 20px -6px rgba(115, 96, 242, 0.65);
+  box-shadow: 0 10px 24px -5px rgba(115, 96, 242, 0.78);
 }
 #telegramLink:hover,
 #telegramLink:focus-visible,
 #telegramLink:active {
   background: #26a5e4;
-  border-color: #26a5e4;
+  border-color: #63c5f5;
   color: #ffffff;
-  box-shadow: 0 8px 20px -6px rgba(38, 165, 228, 0.65);
+  box-shadow: 0 10px 24px -5px rgba(38, 165, 228, 0.78);
 }
 #emailLink:hover,
 #emailLink:focus-visible,
 #emailLink:active {
   background: #ea4335;
-  border-color: #ea4335;
+  border-color: #ff756b;
   color: #ffffff;
-  box-shadow: 0 8px 20px -6px rgba(234, 67, 53, 0.65);
+  box-shadow: 0 10px 24px -5px rgba(234, 67, 53, 0.78);
 }
 
 /* Tactile press & hover feedback across clickable buttons, links, tabs & chips */
