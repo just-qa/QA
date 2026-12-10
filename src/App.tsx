@@ -11,6 +11,7 @@ import { CommandPalette } from './components/CommandPalette';
 import { BackToTop, Toast, XrayHud } from './components/Overlays';
 import { prefersReducedMotion, showToast, useCardSpotlight, useEvent, useScrollReveal, useScrollState } from './hooks';
 import { usePath } from './router';
+import { initPortfolioTracking } from './lib/analytics';
 
 const ACCENTS = ['cobalt', 'emerald', 'violet', 'amber'] as const;
 type Accent = (typeof ACCENTS)[number];
@@ -54,6 +55,10 @@ export default function App() {
 
   useScrollReveal(path);
   useCardSpotlight(path);
+
+  useEffect(() => {
+    initPortfolioTracking();
+  }, []);
 
   const replay = useCallback(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });

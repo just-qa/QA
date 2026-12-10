@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { EDUCATION, EXPERIENCE, LINKS, METRICS, PIPELINE, SKILL_GROUPS, STRENGTHS } from '../data/content';
+import { trackResumeDownload } from '../lib/analytics';
 import { emit, pulseRouteLoader, showToast, useCopy } from '../hooks';
 import { Aurora, Marquee, Typer } from './HeroFx';
 
@@ -45,7 +46,7 @@ export function Hero() {
               <span>View QA Showcase</span>
               <Icon size={15}><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></Icon>
             </a>
-            <a href={LINKS.resume} className="btn btn-secondary" id="resumeBtn" download="Cuenza_Justin_Resume.pdf" target="_blank" rel="noopener noreferrer">
+            <a href={LINKS.resume} className="btn btn-secondary" id="resumeBtn" download="Cuenza_Justin_Resume.pdf" target="_blank" rel="noopener noreferrer" onClick={trackResumeDownload}>
               <Icon><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></Icon>
               Download Resume
             </a>
