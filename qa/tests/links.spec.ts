@@ -17,7 +17,7 @@ test.describe('Links & integrity @regression', () => {
   });
 
   test('PF-LNK-003 required static assets return HTTP 200', async ({ request }) => {
-    for (const path of ['/', '/styles.css', '/script.js', '/assets/justin-cuenza.jpg', '/assets/Cuenza_Justin_Resume.pdf']) {
+    for (const path of ['/', '/styles.css', '/script.js', '/assets/justin-cuenza.jpg', '/assets/Cuenza_Justin_Resume.pdf', '/assets/Cuenza_Justin_Cover_Letter.pdf']) {
       const res = await request.get(path);
       expect(res.status(), path).toBe(200);
     }
@@ -36,5 +36,31 @@ test.describe('Links & integrity @regression', () => {
     const hidden = await page.evaluate(() =>
       [...document.querySelectorAll('.reveal:not(.visible)')].map((e) => `${e.className} top=${Math.round(e.getBoundingClientRect().top)} h=${Math.round(e.getBoundingClientRect().height)} y=${Math.round(scrollY)} ih=${innerHeight}`));
     expect(hidden).toEqual([]);
+  });
+
+  test('PF-LNK-005 resume button uses a base-relative download link without target="_blank" and serves a valid PDF', async ({ portfolio, request }) => {
+    const href = await portfolio.resumeBtn.getAttribute('href');
+    expect(href).toMatch(/^\/.*assets\/Cuenza_Justin_Resume\.pdf$/);
+    await expect(portfolio.resumeBtn).toHaveAttribute('download', 'Cuenza_Justin_Resume.pdf');
+    await expect(portfolio.resumeBtn).not.toHaveAttribute('target', /.*/);
+
+    const res = await request.get(href!);
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toContain('application/pdf');
+    const body = await res.body();
+    expect(body.subarray(0, 5).toString('ascii')).toBe('%PDF-');
+  });
+
+  test('PF-LNK-006 cover letter button uses a base-relative download link without target="_blank" and serves a valid PDF', async ({ portfolio, request }) => {
+    const href = await portfolio.coverLetterBtn.getAttribute('href');
+    expect(href).toMatch(/^\/.*assets\/Cuenza_Justin_Cover_Letter\.pdf$/);
+    await expect(portfolio.coverLetterBtn).toHaveAttribute('download', 'Cuenza_Justin_Cover_Letter.pdf');
+    await expect(portfolio.coverLetterBtn).not.toHaveAttribute('target', /.*/);
+
+    const res = await request.get(href!);
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toContain('application/pdf');
+    const body = await res.body();
+    expect(body.subarray(0, 5).toString('ascii')).toBe('%PDF-');
   });
 });

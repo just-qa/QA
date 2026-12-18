@@ -19,6 +19,7 @@ export function CommandPalette({ onReplay, onToggleXray }: { onReplay: () => voi
     { label: 'Open Sample Bug Report (BUG-0142)', tag: 'QA Action', keywords: 'bug defect sql report unpaid leave', run: () => emit('app:open-tab', 'b') },
     { label: 'View Playwright Sample Script', tag: 'QA Action', keywords: 'code script playwright pom typescript login', run: () => emit('app:open-code1') },
     { label: 'Download Resume (PDF)', tag: 'Resume', keywords: 'resume cv pdf download ats', run: () => document.getElementById('resumeBtn')?.click() },
+    { label: 'Download Cover Letter (PDF)', tag: 'Cover Letter', keywords: 'cover letter application pdf download ats', run: () => document.getElementById('coverLetterBtn')?.click() },
     { label: 'Copy Email Address (cuenzajustin18@gmail.com)', tag: 'Contact', keywords: 'email copy hire contact recruiter', run: () => document.getElementById('copyEmailBtn')?.click() },
     { label: 'Copy Portfolio Link (justin-cuenza-qa.web.app)', tag: 'Share', keywords: 'share link url copy portfolio', run: () => document.getElementById('copyUrlBtn')?.click() },
     { label: 'Go to About & Strengths', tag: 'Section', nav: true, keywords: 'about bio summary', run: () => scrollToId('about') },

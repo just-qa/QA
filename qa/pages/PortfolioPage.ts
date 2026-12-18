@@ -15,6 +15,7 @@ export class PortfolioPage {
   readonly heroHeading: Locator;
   readonly viewShowcaseBtn: Locator;
   readonly resumeBtn: Locator;
+  readonly coverLetterBtn: Locator;
   readonly contactBtn: Locator;
 
   // Showcase
@@ -36,6 +37,7 @@ export class PortfolioPage {
     this.heroHeading = page.getByRole('heading', { level: 1 });
     this.viewShowcaseBtn = page.locator('.hero-actions').getByRole('link', { name: 'View QA Showcase' });
     this.resumeBtn = page.locator('#resumeBtn');
+    this.coverLetterBtn = page.locator('#coverLetterBtn');
     this.contactBtn = page.locator('.hero-actions').getByRole('link', { name: 'Contact Me' });
 
     this.sampleScriptToggle = page.locator('[data-toggle="code1"]');

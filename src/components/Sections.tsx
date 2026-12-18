@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { EDUCATION, EXPERIENCE, LINKS, METRICS, PIPELINE, SKILL_GROUPS, STRENGTHS } from '../data/content';
-import { trackResumeDownload } from '../lib/analytics';
+import { trackCoverLetterDownload, trackResumeDownload } from '../lib/analytics';
 import { emit, pulseRouteLoader, showToast, useCopy } from '../hooks';
 import { Aurora, Marquee, Typer } from './HeroFx';
 
@@ -8,7 +8,24 @@ const Icon = ({ children, size = 16 }: { children: React.ReactNode; size?: numbe
   <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
 );
 
+const IN_APP_BROWSER_RE = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|Line\/|TikTok|BytedanceWebview/i;
+const isInAppBrowser = () => typeof navigator !== 'undefined' && IN_APP_BROWSER_RE.test(navigator.userAgent);
+
 export function Hero() {
+  const handleResumeDownload = () => {
+    trackResumeDownload();
+    if (isInAppBrowser()) {
+      showToast('Downloading resume… If Facebook blocks it, tap ⋮ → Open in browser.');
+    }
+  };
+
+  const handleCoverLetterDownload = () => {
+    trackCoverLetterDownload();
+    if (isInAppBrowser()) {
+      showToast('Downloading cover letter… If Facebook blocks it, tap ⋮ → Open in browser.');
+    }
+  };
+
   return (
     <section className="hero" id="home">
       <Aurora />
@@ -46,9 +63,13 @@ export function Hero() {
               <span>View QA Showcase</span>
               <Icon size={15}><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></Icon>
             </a>
-            <a href={LINKS.resume} className="btn btn-secondary" id="resumeBtn" download="Cuenza_Justin_Resume.pdf" target="_blank" rel="noopener noreferrer" onClick={trackResumeDownload}>
+            <a href={LINKS.resume} className="btn btn-secondary" id="resumeBtn" download="Cuenza_Justin_Resume.pdf" onClick={handleResumeDownload}>
               <Icon><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></Icon>
               Download Resume
+            </a>
+            <a href={LINKS.coverLetter} className="btn btn-secondary" id="coverLetterBtn" download="Cuenza_Justin_Cover_Letter.pdf" onClick={handleCoverLetterDownload}>
+              <Icon><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /></Icon>
+              Cover Letter
             </a>
             <a href={LINKS.gmailCompose} className="btn btn-ghost" target="_blank" rel="noopener noreferrer">Contact Me</a>
           </div>

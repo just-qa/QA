@@ -22,7 +22,7 @@ test.describe('Responsive layout @regression', () => {
 
   test('PF-RSP-003 hero buttons are fully visible and tappable on mobile', async ({ portfolio, page }) => {
     await page.setViewportSize(VIEWPORTS.mobile);
-    for (const btn of [portfolio.viewShowcaseBtn, portfolio.resumeBtn, portfolio.contactBtn]) {
+    for (const btn of [portfolio.viewShowcaseBtn, portfolio.resumeBtn, portfolio.coverLetterBtn, portfolio.contactBtn]) {
       await btn.scrollIntoViewIfNeeded();
       const box = await btn.boundingBox();
       expect(box!.height).toBeGreaterThanOrEqual(40);

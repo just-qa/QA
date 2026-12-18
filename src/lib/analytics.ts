@@ -5,6 +5,7 @@ const BOT_RE =
 
 const VISIT_KEY = 'jc_visit_notified';
 const RESUME_KEY = 'jc_resume_notified';
+const COVER_LETTER_KEY = 'jc_cover_letter_notified';
 const NOTRACK_KEY = 'jc_notrack';
 
 interface GeoInfo {
@@ -129,7 +130,7 @@ function fetchGeoInfo(): Promise<GeoInfo> {
   return cachedGeo;
 }
 
-async function sendAlertEmail(eventName: 'Portfolio Opened' | 'Resume Downloaded'): Promise<void> {
+async function sendAlertEmail(eventName: 'Portfolio Opened' | 'Resume Downloaded' | 'Cover Letter Downloaded'): Promise<void> {
   const geo = await fetchGeoInfo();
   const tag = getTagFromUrl();
   const referrer = document.referrer || 'Direct / Bookmark';
@@ -212,4 +213,17 @@ export function trackResumeDownload(): void {
   }
 
   void sendAlertEmail('Resume Downloaded');
+}
+
+export function trackCoverLetterDownload(): void {
+  if (!shouldTrack()) return;
+
+  try {
+    if (sessionStorage.getItem(COVER_LETTER_KEY) === '1') return;
+    sessionStorage.setItem(COVER_LETTER_KEY, '1');
+  } catch {
+    // Continue even if sessionStorage is unavailable.
+  }
+
+  void sendAlertEmail('Cover Letter Downloaded');
 }

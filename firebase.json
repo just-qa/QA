@@ -34,6 +34,14 @@
         ]
       },
       {
+        "source": "/assets/Cuenza_Justin_Resume.pdf",
+        "headers": [
+          { "key": "Content-Type", "value": "application/pdf" },
+          { "key": "Content-Disposition", "value": "attachment; filename=\"Cuenza_Justin_Resume.pdf\"" },
+          { "key": "Cache-Control", "value": "public, max-age=86400" }
+        ]
+      },
+      {
         "source": "**",
         "headers": [
           { "key": "X-Content-Type-Options", "value": "nosniff" },

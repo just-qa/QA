@@ -19,6 +19,7 @@ const HELP: Line[] = [
   { text: '  bug --repro    reproduce BUG-0142 from the sandbox' },
   { text: '  contact        how to reach me' },
   { text: '  resume         download my resume' },
+  { text: '  cover-letter   download my cover letter' },
   { text: '  accent         cycle the site accent color' },
   { text: '  clear          clear the screen' },
 ];
@@ -108,6 +109,10 @@ export function Terminal() {
         case 'resume':
           window.setTimeout(() => document.getElementById('resumeBtn')?.click(), 200);
           return [{ text: 'Downloading Cuenza_Justin_Resume.pdf ...', tone: 'ok' }];
+        case 'cover-letter':
+        case 'coverletter':
+          window.setTimeout(() => document.getElementById('coverLetterBtn')?.click(), 200);
+          return [{ text: 'Downloading Cuenza_Justin_Cover_Letter.pdf ...', tone: 'ok' }];
         case 'accent':
           emit('app:cycle-accent');
           return [{ text: 'Accent color changed.', tone: 'ok' }];
